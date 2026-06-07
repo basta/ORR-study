@@ -1,0 +1,1631 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study notes and learning goals for the Optimal Control (ORR) exam.">
+      
+      
+        <meta name="author" content="jsembasta">
+      
+      
+        <link rel="canonical" href="https://basta.github.io/ORR-study/chapters/pontryagin-time-optimal/">
+      
+      
+        <link rel="prev" href="../calculus-of-variations-lqr/">
+      
+      
+        <link rel="next" href="../numerical-methods/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Pontryagin & Time-Optimal Control - Optimal Control — Exam Study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#free-final-time-pontryagins-maximum-principle-time-optimal-control" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Optimal Control — Exam Study" class="md-header__button md-logo" aria-label="Optimal Control — Exam Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Optimal Control — Exam Study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pontryagin & Time-Optimal Control
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Chapters
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../authoring/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How to add a page
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Optimal Control — Exam Study" class="md-nav__button md-logo" aria-label="Optimal Control — Exam Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Optimal Control — Exam Study
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lq-optimal-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LQ Optimal Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dynamic-programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Programming & Bellman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calculus-of-variations-lqr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calculus of Variations & LQR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pontryagin & Time-Optimal Control
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pontryagin & Time-Optimal Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-relaxing-the-final-time-extra-transversality-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Relaxing the final time — extra transversality conditions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Relaxing the final time — extra transversality conditions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case-a-final-state-free-final-time-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case (a) — final state free, final time free
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#case-b-final-state-on-a-hypersurface-final-time-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case (b) — final state on a (hyper)surface, final time free
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pontryagins-maximum-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Pontryagin's maximum principle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Pontryagin&#39;s maximum principle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#full-necessary-conditions-via-pmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full necessary conditions via PMP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-time-optimal-control-of-the-double-integrator-bang-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Time-optimal control of the double integrator — bang-bang
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Time-optimal control of the double integrator — bang-bang">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-switching-curve-feedback-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The switching curve (feedback form)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#practical-issues-heuristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical issues &amp; heuristics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-skills-a-minimum-time-controller-via-pontryagin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Skills: a minimum-time controller via Pontryagin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numerical-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerical Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lqg-ltr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stochastic LQR, LQG & LTR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robust-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeling Uncertainty & Robust Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hinfinity-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H∞ Control Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mu-synthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    μ-Synthesis & H∞ Loop-Shaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance-limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-reduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Order Reduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to add a page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-relaxing-the-final-time-extra-transversality-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Relaxing the final time — extra transversality conditions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Relaxing the final time — extra transversality conditions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case-a-final-state-free-final-time-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case (a) — final state free, final time free
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#case-b-final-state-on-a-hypersurface-final-time-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case (b) — final state on a (hyper)surface, final time free
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pontryagins-maximum-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Pontryagin's maximum principle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Pontryagin&#39;s maximum principle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#full-necessary-conditions-via-pmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full necessary conditions via PMP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-time-optimal-control-of-the-double-integrator-bang-bang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Time-optimal control of the double integrator — bang-bang
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Time-optimal control of the double integrator — bang-bang">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-switching-curve-feedback-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The switching curve (feedback form)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#practical-issues-heuristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical issues &amp; heuristics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-skills-a-minimum-time-controller-via-pontryagin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Skills: a minimum-time controller via Pontryagin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="free-final-time-pontryagins-maximum-principle-time-optimal-control">Free Final Time, Pontryagin's Maximum Principle &amp; Time-Optimal Control<a class="headerlink" href="#free-final-time-pontryagins-maximum-principle-time-optimal-control" title="Anchor link to this section">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Learning goals</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Knowledge (remember &amp; understand)</label><label for="__tabbed_1_2">Skills (apply the knowledge)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Discuss how the Euler–Lagrange necessary conditions change when the
+   <strong>final time is free</strong>, in two cases: (a) the <strong>final state is free</strong>,
+   and (b) the final state must lie on a <strong>(hyper)surface</strong>.</li>
+<li>Explain the essence of <strong>Pontryagin's maximum principle</strong>; give the
+   full first-order necessary conditions using it <strong>in place of the
+   stationarity equation</strong>.</li>
+<li>Sketch the derivation of <strong>time-optimal control of the double
+   integrator</strong> with a bounded input — <strong>bang-bang control</strong>. Discuss the
+   controller's key properties, the <strong>practical implementation issues</strong>,
+   and <strong>heuristics</strong> to compensate them.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<ul>
+<li>Design a <strong>constrained optimal (possibly minimum-time)</strong> controller for
+  a continuous-time system by invoking <strong>Pontryagin's maximum principle</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<hr />
+<h2 id="1-relaxing-the-final-time-extra-transversality-conditions">1. Relaxing the final time — extra transversality conditions<a class="headerlink" href="#1-relaxing-the-final-time-extra-transversality-conditions" title="Anchor link to this section">&para;</a></h2>
+<p>So far <span class="arithmatex">\(t_f\)</span> was fixed. If <span class="arithmatex">\(t_f\)</span> is <strong>free</strong>, the first variation acquires an
+extra term proportional to <span class="arithmatex">\(\delta t_f\)</span>. For a cost
+<span class="arithmatex">\(J = h\big(x(t_f), t_f\big) + \int_{t_0}^{t_f} L\,\mathrm{d}t\)</span>, the boundary term
+that must vanish is</p>
+<div class="arithmatex">\[
+\Big[\frac{\partial h}{\partial x} - \lambda\Big]_{t_f}^{\!\transpose}\!\delta x_f
+\;+\;
+\Big[\,H + \frac{\partial h}{\partial t}\,\Big]_{t_f}\delta t_f \;=\; 0 .
+\]</div>
+<p>The interior conditions (state ODE, costate ODE <span class="arithmatex">\(\dot\lambda = -\partial H/\partial x\)</span>,
+and the stationarity/PMP condition) are <strong>unchanged</strong> — only the <strong>endpoint
+conditions</strong> change, according to which variations <span class="arithmatex">\(\delta x_f, \delta t_f\)</span> are
+free.</p>
+<h3 id="case-a-final-state-free-final-time-free">Case (a) — final state free, final time free<a class="headerlink" href="#case-a-final-state-free-final-time-free" title="Anchor link to this section">&para;</a></h3>
+<p><span class="arithmatex">\(\delta x_f\)</span> and <span class="arithmatex">\(\delta t_f\)</span> are independent and arbitrary, so <strong>both</strong> brackets
+vanish:</p>
+<div class="arithmatex">\[
+\lambda(t_f) = \frac{\partial h}{\partial x}\big(x(t_f), t_f\big),
+\qquad
+H(t_f) + \frac{\partial h}{\partial t}(t_f) = 0 .
+\]</div>
+<p>If <span class="arithmatex">\(h\)</span> has no explicit time dependence (e.g. <span class="arithmatex">\(h = h(x)\)</span> or <span class="arithmatex">\(h \equiv 0\)</span>), the
+second condition reduces to the <strong>"Hamiltonian vanishes at the end"</strong> condition
+<span class="arithmatex">\(H(t_f) = 0\)</span>.</p>
+<h3 id="case-b-final-state-on-a-hypersurface-final-time-free">Case (b) — final state on a (hyper)surface, final time free<a class="headerlink" href="#case-b-final-state-on-a-hypersurface-final-time-free" title="Anchor link to this section">&para;</a></h3>
+<p>Let the target be the manifold <span class="arithmatex">\(\mathcal{S} = \{x : m(x) = 0\}\)</span> with
+<span class="arithmatex">\(m : \RR^n \to \RR^p\)</span>. Now <span class="arithmatex">\(\delta x_f\)</span> is <strong>not</strong> arbitrary: it must be
+<strong>tangent</strong> to <span class="arithmatex">\(\mathcal{S}\)</span>, i.e. <span class="arithmatex">\(\dfrac{\partial m}{\partial x}\,\delta x_f = 0\)</span>.
+The transversality conditions become</p>
+<div class="arithmatex">\[
+\boxed{\;
+\lambda(t_f) = \frac{\partial h}{\partial x} + \Big(\frac{\partial m}{\partial x}\Big)^{\!\transpose}\!\nu,
+\qquad
+m\big(x(t_f)\big) = 0,
+\qquad
+H(t_f) + \frac{\partial h}{\partial t} = 0 ,
+\;}
+\]</div>
+<p>for some multiplier <span class="arithmatex">\(\nu \in \RR^p\)</span>. <strong>Geometrically:</strong> <span class="arithmatex">\(\lambda(t_f) - \partial h/\partial x\)</span>
+is <strong>orthogonal</strong> to the target surface (it lies in the normal space). With
+<span class="arithmatex">\(h \equiv 0\)</span> this is the classic <em>transversality</em> statement: the costate is
+<strong>normal</strong> to <span class="arithmatex">\(\mathcal{S}\)</span> at the terminal point.</p>
+<div class="admonition note">
+<p class="admonition-title">Summary of the endpoint zoo</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(t_f\)</span></th>
+<th>terminal state</th>
+<th>conditions added at <span class="arithmatex">\(t_f\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fixed</td>
+<td>fixed</td>
+<td><span class="arithmatex">\(x(t_f)=x_f\)</span></td>
+</tr>
+<tr>
+<td>fixed</td>
+<td>free</td>
+<td><span class="arithmatex">\(\lambda(t_f)=\partial h/\partial x\)</span></td>
+</tr>
+<tr>
+<td>free</td>
+<td>free</td>
+<td><span class="arithmatex">\(\lambda(t_f)=\partial h/\partial x\)</span> <strong>and</strong> <span class="arithmatex">\(H(t_f)+\partial h/\partial t=0\)</span></td>
+</tr>
+<tr>
+<td>free</td>
+<td>on <span class="arithmatex">\(\mathcal{S}\)</span></td>
+<td><span class="arithmatex">\(\lambda(t_f)-\partial h/\partial x \perp \mathcal{S}\)</span>, <span class="arithmatex">\(m(x(t_f))=0\)</span>, <span class="arithmatex">\(H(t_f)+\partial h/\partial t=0\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr />
+<h2 id="2-pontryagins-maximum-principle">2. Pontryagin's maximum principle<a class="headerlink" href="#2-pontryagins-maximum-principle" title="Anchor link to this section">&para;</a></h2>
+<p>The stationarity condition <span class="arithmatex">\(\partial H/\partial u = 0\)</span> assumes the optimal <span class="arithmatex">\(u\)</span> is
+<strong>interior</strong> to the admissible set. When the control is <strong>constrained</strong>,
+<span class="arithmatex">\(u(t) \in U\)</span> (e.g. <span class="arithmatex">\(|u| \le u_{\max}\)</span>), the optimum often lies on the
+<strong>boundary</strong> of <span class="arithmatex">\(U\)</span>, where the gradient need not vanish. Pontryagin's principle
+replaces stationarity by a <strong>pointwise global optimization</strong> of the Hamiltonian.</p>
+<div class="admonition quote">
+<p class="admonition-title">Essence of the principle</p>
+<p>Along an optimal trajectory, the optimal control at each instant
+<strong>minimizes the Hamiltonian</strong> over the entire admissible set:
+$$
+u^\star(t) = \argmin_{u \in U}\; H\big(x^\star(t), u, \lambda^\star(t), t\big).
+$$
+It is a <em>necessary</em> condition, valid for <strong>bounded / constrained</strong> controls,
+where the classical <span class="arithmatex">\(\partial H/\partial u = 0\)</span> fails.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">A note on the name (sign convention)</p>
+<p>Pontryagin originally defined <span class="arithmatex">\(\mathcal{H} = -L + \lambda\transpose f\)</span> and
+<strong>maximized</strong> it — hence <em>maximum</em> principle. With the minimization
+convention <span class="arithmatex">\(H = L + \lambda\transpose f\)</span> used here, maximizing <span class="arithmatex">\(\mathcal{H}\)</span>
+is the same as <strong>minimizing <span class="arithmatex">\(H\)</span></strong>. The two are equivalent; only the sign of
+<span class="arithmatex">\(\lambda\)</span>/<span class="arithmatex">\(H\)</span> differs.</p>
+</div>
+<h3 id="full-necessary-conditions-via-pmp">Full necessary conditions via PMP<a class="headerlink" href="#full-necessary-conditions-via-pmp" title="Anchor link to this section">&para;</a></h3>
+<div class="arithmatex">\[
+\boxed{
+\begin{aligned}
+\text{State:} \quad &amp; \dot{x} = \frac{\partial H}{\partial \lambda} = f(x, u, t), &amp;&amp; x(t_0)=x_0, \\[4pt]
+\text{Costate:} \quad &amp; \dot{\lambda} = -\frac{\partial H}{\partial x}, &amp;&amp; \text{+ transversality at } t_f, \\[4pt]
+\text{Minimum principle:} \quad &amp; H(x^\star, u^\star, \lambda^\star, t) \le H(x^\star, u, \lambda^\star, t)\;\; \forall u \in U, \\[4pt]
+\text{(free } t_f \text{):} \quad &amp; H(t_f) = 0, \quad\text{and } H \equiv \text{const along optimal trajectory if autonomous.}
+\end{aligned}}
+\]</div>
+<p>The minimum-principle line <strong>replaces</strong> the stationarity equation; everything
+else (the two ODEs and the boundary conditions of Section 1) carries over.</p>
+<hr />
+<h2 id="3-time-optimal-control-of-the-double-integrator-bang-bang">3. Time-optimal control of the double integrator — bang-bang<a class="headerlink" href="#3-time-optimal-control-of-the-double-integrator-bang-bang" title="Anchor link to this section">&para;</a></h2>
+<p><strong>Problem.</strong> Bring the double integrator to the origin in <strong>minimum time</strong> with a
+bounded input:</p>
+<div class="arithmatex">\[
+\dot{x}_1 = x_2, \quad \dot{x}_2 = u, \quad |u| \le 1,
+\qquad J = \int_0^{t_f} 1\,\mathrm{d}t = t_f \;\to\; \min,
+\quad x(t_f) = 0 .
+\]</div>
+<p><strong>Hamiltonian</strong> (here <span class="arithmatex">\(L = 1\)</span>, <span class="arithmatex">\(f = (x_2, u)\)</span>):</p>
+<div class="arithmatex">\[
+H = 1 + \lambda_1 x_2 + \lambda_2 u .
+\]</div>
+<p><strong>Costate equations:</strong></p>
+<div class="arithmatex">\[
+\dot{\lambda}_1 = -\frac{\partial H}{\partial x_1} = 0, \qquad
+\dot{\lambda}_2 = -\frac{\partial H}{\partial x_2} = -\lambda_1
+\;\Longrightarrow\;
+\lambda_1 = \text{const}, \quad \lambda_2(t) = \lambda_2(0) - \lambda_1 t .
+\]</div>
+<p><strong>Minimum principle.</strong> <span class="arithmatex">\(H\)</span> is <em>linear</em> in <span class="arithmatex">\(u\)</span> with coefficient <span class="arithmatex">\(\lambda_2\)</span>, so</p>
+<div class="arithmatex">\[
+u^\star(t) = -\operatorname{sign}\big(\lambda_2(t)\big) \in \{-1, +1\}.
+\]</div>
+<p>Since <span class="arithmatex">\(\lambda_2(t)\)</span> is <strong>affine in <span class="arithmatex">\(t\)</span></strong>, it changes sign <strong>at most once</strong> —
+the control is <strong>bang-bang with at most one switch</strong>.</p>
+<h3 id="the-switching-curve-feedback-form">The switching curve (feedback form)<a class="headerlink" href="#the-switching-curve-feedback-form" title="Anchor link to this section">&para;</a></h3>
+<p>Each extremal is an arc of a parabola (<span class="arithmatex">\(x_1 = \pm \tfrac12 x_2^2 + c\)</span>). The arcs
+that hit the origin form the <strong>switching curve</strong></p>
+<div class="arithmatex">\[
+\gamma:\quad x_1 + \tfrac12\, x_2\, |x_2| = 0 .
+\]</div>
+<p>Define the <strong>switching function</strong> <span class="arithmatex">\(s(x) = x_1 + \tfrac12 x_2 |x_2|\)</span>. The
+time-optimal control in <strong>state-feedback</strong> form is</p>
+<div class="arithmatex">\[
+\boxed{\;
+u^\star =
+\begin{cases}
+-1, &amp; s(x) &gt; 0,\\[2pt]
++1, &amp; s(x) &lt; 0,\\[2pt]
+-\operatorname{sign}(x_2), &amp; s(x) = 0 \ \text{(slide along } \gamma \text{ to the origin)}.
+\end{cases}
+\;}
+\]</div>
+<pre class="mermaid"><code>flowchart TD
+    M["measure state (x₁, x₂)"] --&gt; S["compute s = x₁ + ½·x₂·|x₂|"]
+    S --&gt;|"s &gt; 0"| A["u = −1"]
+    S --&gt;|"s &lt; 0"| B["u = +1"]
+    S --&gt;|"s = 0"| C["on γ: u = −sign(x₂) → slide to origin"]</code></pre>
+<h3 id="key-properties">Key properties<a class="headerlink" href="#key-properties" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>Bang-bang</strong>: the control only ever takes its extreme values <span class="arithmatex">\(\pm u_{\max}\)</span>.</li>
+<li><strong>At most one switch</strong> for the double integrator (because <span class="arithmatex">\(\lambda_2\)</span> is
+  affine); more generally, an <span class="arithmatex">\(n\)</span>-th order chain gives at most <span class="arithmatex">\(n-1\)</span> switches.</li>
+<li><strong>State feedback</strong>: although derived from open-loop costates, it collapses to a
+  <em>feedback law</em> via the switching curve — a genuine controller, not a schedule.</li>
+<li><strong>Minimum time</strong>: no admissible control reaches the origin faster.</li>
+</ul>
+<h3 id="practical-issues-heuristics">Practical issues &amp; heuristics<a class="headerlink" href="#practical-issues-heuristics" title="Anchor link to this section">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Implementation problems</p>
+<ul>
+<li><strong>Chattering</strong>: near <span class="arithmatex">\(\gamma\)</span>, measurement noise, sampling, and actuator
+  delay flip <span class="arithmatex">\(\operatorname{sign}(s)\)</span> rapidly, causing high-frequency
+  switching and actuator wear.</li>
+<li><strong>Model sensitivity</strong>: the exact curve <span class="arithmatex">\(\gamma\)</span> depends on the model; under
+  mismatch the trajectory overshoots and re-switches, never settling exactly.</li>
+<li><strong>Infinite-gain ideal</strong>: the law demands instantaneous, exact switching.</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Heuristics to compensate</p>
+<ul>
+<li><strong>Boundary layer / dead-zone</strong> around <span class="arithmatex">\(\gamma\)</span>: stop switching inside a thin
+  band to kill chatter.</li>
+<li><strong>Bang-bang far, linear near</strong>: switch to an <strong>LQR / PD</strong> controller once
+  the state is close to the origin (a <em>proximate time-optimal</em> controller,
+  <strong>PTOS</strong>) — fast far away, smooth and chatter-free near the target.</li>
+<li><strong>Hysteresis</strong> on the switching decision to enforce a minimum dwell time.</li>
+</ul>
+</div>
+<hr />
+<h2 id="4-skills-a-minimum-time-controller-via-pontryagin">4. Skills: a minimum-time controller via Pontryagin<a class="headerlink" href="#4-skills-a-minimum-time-controller-via-pontryagin" title="Anchor link to this section">&para;</a></h2>
+<p>The cell implements the <strong>bang-bang state-feedback</strong> law above and simulates it
+from several initial conditions, drawing the phase plane with the switching curve
+<span class="arithmatex">\(\gamma\)</span>. Each trajectory makes (at most) one switch onto <span class="arithmatex">\(\gamma\)</span> and slides to
+the origin. Change the initial conditions or <code>umax</code>.</p>
+<div class="language-python pyrun highlight"><span class="filename">Time-optimal bang-bang control of the double integrator</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">umax</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">switch_function</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">):</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">return</span> <span class="n">x1</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span>        <span class="c1"># s(x);  curve gamma is s = 0</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">control</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">):</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">switch_function</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>                      <span class="c1"># on the switching curve: slide in</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="k">return</span> <span class="o">-</span><span class="n">umax</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span> <span class="k">if</span> <span class="n">x2</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">return</span> <span class="o">-</span><span class="n">umax</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">0.002</span><span class="p">,</span> <span class="n">Tmax</span><span class="o">=</span><span class="mf">15.0</span><span class="p">):</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">x0</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">xs</span><span class="p">,</span> <span class="n">us</span><span class="p">,</span> <span class="n">ts</span> <span class="o">=</span> <span class="p">[(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">)],</span> <span class="p">[],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">Tmax</span> <span class="o">/</span> <span class="n">dt</span><span class="p">)):</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        <span class="n">u</span> <span class="o">=</span> <span class="n">control</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">)</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="n">x1</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">x2</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="n">x2</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">u</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        <span class="n">us</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">);</span> <span class="n">xs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">));</span> <span class="n">ts</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-2</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-2</span><span class="p">:</span>   <span class="c1"># reached origin</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>            <span class="k">break</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">us</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="c1"># --- Phase plane with switching curve and trajectories ----------------</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">v</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="n">v</span><span class="p">,</span> <span class="s1">&#39;k--&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;switching curve $\gamma$&#39;</span><span class="p">)</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="n">inits</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">)]</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="k">for</span> <span class="n">x0</span> <span class="ow">in</span> <span class="n">inits</span><span class="p">:</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="n">xs</span><span class="p">,</span> <span class="n">us</span><span class="p">,</span> <span class="n">ts</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xs</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;$x_0=$</span><span class="si">{</span><span class="n">x0</span><span class="si">}</span><span class="s1">,  $t_f$≈</span><span class="si">{</span><span class="n">ts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;ko&#39;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;$x_1$ (position)&#39;</span><span class="p">);</span> <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;$x_2$ (velocity)&#39;</span><span class="p">)</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Phase plane: bang-bang to the origin&#39;</span><span class="p">);</span> <span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="c1"># --- Time histories for one initial condition -------------------------</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="n">xs</span><span class="p">,</span> <span class="n">us</span><span class="p">,</span> <span class="n">ts</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">((</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">xs</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;$x_1$&#39;</span><span class="p">)</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">xs</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;$x_2$&#39;</span><span class="p">)</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="n">ax2</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">ts</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">us</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">&#39;post&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;crimson&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;$u$ (bang-bang)&#39;</span><span class="p">)</span>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;time $t$&#39;</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;One switch, then to rest&#39;</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</span></code></pre></div>
+<p>The cell below shows the <strong>chattering</strong> problem under measurement noise and the
+<strong>boundary-layer + linear-near-origin</strong> heuristic that fixes it.</p>
+<div class="language-python pyrun collapsed highlight"><span class="filename">Chattering and the boundary-layer / PTOS heuristic</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">umax</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">12.0</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">rng_phase</span> <span class="o">=</span> <span class="mf">0.0</span>   <span class="c1"># deterministic-ish noise via a fixed sinusoid (no RNG needed)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">s_of</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">):</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">return</span> <span class="n">x1</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">x2</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">pure_bangbang</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">):</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="k">return</span> <span class="o">-</span><span class="n">umax</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">s_of</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">))</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="k">def</span><span class="w"> </span><span class="nf">ptos</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="mf">0.15</span><span class="p">):</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bang-bang far from gamma; blend to a PD law inside a boundary layer.&quot;&quot;&quot;</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">s_of</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">)</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">band</span><span class="p">:</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        <span class="k">return</span> <span class="o">-</span><span class="n">umax</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">u</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">x1</span> <span class="o">+</span> <span class="mf">2.6</span> <span class="o">*</span> <span class="n">x2</span><span class="p">)</span>                 <span class="c1"># PD / LQR-like near origin</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="o">-</span><span class="n">umax</span><span class="p">,</span> <span class="n">umax</span><span class="p">))</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">law</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.08</span><span class="p">):</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="n">xs</span><span class="p">,</span> <span class="n">us</span><span class="p">,</span> <span class="n">ts</span> <span class="o">=</span> <span class="p">[(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">)],</span> <span class="p">[],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">T</span> <span class="o">/</span> <span class="n">dt</span><span class="p">)):</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>        <span class="n">n</span> <span class="o">=</span> <span class="n">noise</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">57.0</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span>      <span class="c1"># reproducible &quot;measurement noise&quot;</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>        <span class="n">u</span> <span class="o">=</span> <span class="n">law</span><span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">n</span><span class="p">,</span> <span class="n">x2</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>        <span class="n">x1</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">x2</span><span class="p">;</span> <span class="n">x2</span> <span class="o">+=</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">u</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>        <span class="n">xs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">));</span> <span class="n">us</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">);</span> <span class="n">ts</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">us</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">a2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="k">for</span> <span class="n">law</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">pure_bangbang</span><span class="p">,</span> <span class="s1">&#39;pure bang-bang&#39;</span><span class="p">,</span> <span class="n">a1</span><span class="p">),</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>                      <span class="p">(</span><span class="n">ptos</span><span class="p">,</span> <span class="s1">&#39;boundary-layer + PD (PTOS)&#39;</span><span class="p">,</span> <span class="n">a2</span><span class="p">)]:</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>    <span class="n">xs</span><span class="p">,</span> <span class="n">us</span><span class="p">,</span> <span class="n">ts</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">law</span><span class="p">)</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">ts</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">us</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s1">&#39;post&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;crimson&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;time $t$&#39;</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;control $u$&#39;</span><span class="p">)</span>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">)</span>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s1">&#39;Noise near the switching curve: chattering vs the heuristic fix&#39;</span><span class="p">)</span>
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</span></code></pre></div>
+<hr />
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Anchor link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Stationarity (interior)</th>
+<th>Pontryagin (constrained)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimal-<span class="arithmatex">\(u\)</span> condition</td>
+<td><span class="arithmatex">\(\partial H/\partial u = 0\)</span></td>
+<td><span class="arithmatex">\(u^\star = \argmin_{u\in U} H\)</span></td>
+</tr>
+<tr>
+<td>Handles bounds <span class="arithmatex">\(u\in U\)</span>?</td>
+<td>no</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td>Free <span class="arithmatex">\(t_f\)</span> adds</td>
+<td><span class="arithmatex">\(H(t_f)=0\)</span> (+ <span class="arithmatex">\(\partial h/\partial t\)</span>)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Double integrator, min-time</td>
+<td>—</td>
+<td><strong>bang-bang</strong>, <span class="arithmatex">\(\le 1\)</span> switch, switching curve <span class="arithmatex">\(\gamma\)</span></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../calculus-of-variations-lqr/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Calculus of Variations &amp; LQR">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Calculus of Variations & LQR
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../numerical-methods/" class="md-footer__link md-footer__link--next" aria-label="Next: Numerical Methods">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Numerical Methods
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="" target="_blank" rel="noopener" title="Optimal Control" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+      
+        <script src="../../javascripts/pyodide-run.js"></script>
+      
+    
+  </body>
+</html>

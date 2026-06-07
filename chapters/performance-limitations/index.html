@@ -1,0 +1,2018 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study notes and learning goals for the Optimal Control (ORR) exam.">
+      
+      
+        <meta name="author" content="jsembasta">
+      
+      
+        <link rel="canonical" href="https://basta.github.io/ORR-study/chapters/performance-limitations/">
+      
+      
+        <link rel="prev" href="../mu-synthesis/">
+      
+      
+        <link rel="next" href="../model-reduction/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Performance Limitations - Optimal Control — Exam Study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fundamental-limitations-on-achievable-performance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Optimal Control — Exam Study" class="md-header__button md-logo" aria-label="Optimal Control — Exam Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Optimal Control — Exam Study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Performance Limitations
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Chapters
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../authoring/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How to add a page
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Optimal Control — Exam Study" class="md-nav__button md-logo" aria-label="Optimal Control — Exam Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Optimal Control — Exam Study
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lq-optimal-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LQ Optimal Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dynamic-programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Programming & Bellman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calculus-of-variations-lqr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calculus of Variations & LQR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pontryagin-time-optimal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pontryagin & Time-Optimal Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numerical-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerical Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lqg-ltr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stochastic LQR, LQG & LTR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robust-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeling Uncertainty & Robust Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hinfinity-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H∞ Control Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mu-synthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    μ-Synthesis & H∞ Loop-Shaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Limitations
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-standard-feedback-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Standard Feedback Loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sensitivity-peaks-and-stability-margins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sensitivity Peaks and Stability Margins
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Sensitivity Peaks and Stability Margins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-peak-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Peak values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-margins-implied-by-peaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Margins implied by peaks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-typical-design-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Typical design targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Bandwidth
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Bandwidth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-definition-via-s-preferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Definition via \(S\) (preferred)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-definition-via-t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Definition via \(T\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ordering-with-crossover-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Ordering with crossover frequency
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-waterbed-effect-bodes-integral-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Waterbed Effect — Bode's Integral Formulas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The Waterbed Effect — Bode&#39;s Integral Formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-bode-sensitivity-integral-stable-open-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Bode sensitivity integral (stable open-loop)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-freudenberglooze-formula-rhp-zeros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Freudenberg–Looze formula (RHP zeros)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-interpolation-conditions-for-internal-stability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Interpolation Conditions for Internal Stability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lower-bounds-on-sensitivity-peaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Lower Bounds on Sensitivity Peaks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Lower Bounds on Sensitivity Peaks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-simultaneous-rhp-pole-and-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Simultaneous RHP pole and zero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-weighted-sensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Weighted sensitivity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-time-delay-and-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Time Delay and Bandwidth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-disturbances-and-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Disturbances and Bandwidth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-actuator-saturation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Actuator Saturation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-mimo-directionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. MIMO Directionality
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. MIMO Directionality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-singular-value-decomposition-and-gain-directions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Singular value decomposition and gain directions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-condition-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Condition number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-design-implications-of-directionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Design implications of directionality
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-input-multiplicative-uncertainty-and-condition-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Input Multiplicative Uncertainty and Condition Number
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Summary Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-worked-computations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Worked Computations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-reduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Order Reduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to add a page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-standard-feedback-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Standard Feedback Loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sensitivity-peaks-and-stability-margins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sensitivity Peaks and Stability Margins
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Sensitivity Peaks and Stability Margins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-peak-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Peak values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-margins-implied-by-peaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Margins implied by peaks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-typical-design-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Typical design targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Bandwidth
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Bandwidth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-definition-via-s-preferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Definition via \(S\) (preferred)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-definition-via-t" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Definition via \(T\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ordering-with-crossover-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Ordering with crossover frequency
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-waterbed-effect-bodes-integral-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Waterbed Effect — Bode's Integral Formulas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The Waterbed Effect — Bode&#39;s Integral Formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-bode-sensitivity-integral-stable-open-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Bode sensitivity integral (stable open-loop)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-freudenberglooze-formula-rhp-zeros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Freudenberg–Looze formula (RHP zeros)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-interpolation-conditions-for-internal-stability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Interpolation Conditions for Internal Stability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lower-bounds-on-sensitivity-peaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Lower Bounds on Sensitivity Peaks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Lower Bounds on Sensitivity Peaks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-simultaneous-rhp-pole-and-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Simultaneous RHP pole and zero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-weighted-sensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Weighted sensitivity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-time-delay-and-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Time Delay and Bandwidth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-disturbances-and-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Disturbances and Bandwidth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-actuator-saturation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Actuator Saturation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-mimo-directionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. MIMO Directionality
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. MIMO Directionality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-singular-value-decomposition-and-gain-directions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Singular value decomposition and gain directions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-condition-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Condition number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-design-implications-of-directionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Design implications of directionality
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-input-multiplicative-uncertainty-and-condition-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Input Multiplicative Uncertainty and Condition Number
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Summary Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-worked-computations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Worked Computations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fundamental-limitations-on-achievable-performance">Fundamental Limitations on Achievable Performance<a class="headerlink" href="#fundamental-limitations-on-achievable-performance" title="Anchor link to this section">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Learning goals</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Knowledge (remember &amp; understand)</label><label for="__tabbed_1_2">Skills (apply the knowledge)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>How the peak in the sensitivity <span class="arithmatex">\(S\)</span> and complementary sensitivity <span class="arithmatex">\(T\)</span> relate to gain and phase margins.</li>
+<li>The concept of bandwidth — and whether to define it via <span class="arithmatex">\(S\)</span> or <span class="arithmatex">\(T\)</span>.</li>
+<li>The two "waterbed effect" integral formulas (essence, not exact memorization).</li>
+<li>SISO interpolation conditions for internal stability: for a RHP plant zero <span class="arithmatex">\(z\)</span>, <span class="arithmatex">\(S(z)=1\)</span> (and <span class="arithmatex">\(T(z)=0\)</span>); for a RHP plant pole <span class="arithmatex">\(p\)</span>, <span class="arithmatex">\(T(p)=1\)</span> (and <span class="arithmatex">\(S(p)=0\)</span>).</li>
+<li>Lower bound on the peak of the weighted sensitivity in the presence of RHP poles/zeros.</li>
+<li>How a time delay limits the achievable bandwidth.</li>
+<li>How disturbances affect the achievable bandwidth.</li>
+<li>What conditions actuator saturation imposes on the transfer functions — i.e. under which conditions actuators are guaranteed not to saturate.</li>
+<li>The concept of directionality in MIMO systems.</li>
+<li>The condition number of a transfer-function matrix — how to compute it (perhaps approximately).</li>
+<li>How input multiplicative uncertainty affects achievable closed-loop behavior.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<ul>
+<li>Analyze a provided linear model to learn limitations on achievable performance (bandwidth, resonant peak, steady-state regulation error, etc.).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<hr />
+<h2 id="1-the-standard-feedback-loop">1. The Standard Feedback Loop<a class="headerlink" href="#1-the-standard-feedback-loop" title="Anchor link to this section">&para;</a></h2>
+<p>The starting point for all performance-limitation results is the standard one-degree-of-freedom feedback loop.</p>
+<pre class="mermaid"><code>flowchart LR
+    r(["r"]) --&gt; e_sum(["&amp;Sigma;"])
+    e_sum --&gt;|"e"| K["K(s)"]
+    K --&gt;|"u"| G["G(s)"]
+    G --&gt;|"y"| fb(["&amp;Sigma;"])
+    fb --&gt; e_sum
+    fb --&gt; y_out(["y"])
+    G --&gt;|"S,T"| label[""]
+    style label fill:none,stroke:none</code></pre>
+<p>More precisely, with the standard loop <span class="arithmatex">\(r \to e \to u \to y\)</span>, the two fundamental closed-loop transfer functions are</p>
+<div class="arithmatex">\[
+S(s) = \frac{1}{1 + L(s)}, \qquad T(s) = \frac{L(s)}{1 + L(s)}, \qquad L = GK,
+\]</div>
+<p>where <span class="arithmatex">\(S\)</span> is the <strong>sensitivity function</strong> (maps <span class="arithmatex">\(r \to e\)</span> and disturbances to outputs) and <span class="arithmatex">\(T\)</span> is the <strong>complementary sensitivity function</strong> (maps <span class="arithmatex">\(r \to y\)</span>). They satisfy <span class="arithmatex">\(S + T = 1\)</span> at every frequency, which is the root of every trade-off studied in this chapter.</p>
+<hr />
+<h2 id="2-sensitivity-peaks-and-stability-margins">2. Sensitivity Peaks and Stability Margins<a class="headerlink" href="#2-sensitivity-peaks-and-stability-margins" title="Anchor link to this section">&para;</a></h2>
+<h3 id="21-peak-values">2.1 Peak values<a class="headerlink" href="#21-peak-values" title="Anchor link to this section">&para;</a></h3>
+<p>Define the <span class="arithmatex">\(H_\infty\)</span> norms of the two closed-loop functions:</p>
+<div class="arithmatex">\[
+M_S = \norm{S}_\infty = \max_\omega |S(j\omega)|, \qquad M_T = \norm{T}_\infty = \max_\omega |T(j\omega)|.
+\]</div>
+<p>These peaks are direct, quantitative indicators of robustness.</p>
+<h3 id="22-margins-implied-by-peaks">2.2 Margins implied by peaks<a class="headerlink" href="#22-margins-implied-by-peaks" title="Anchor link to this section">&para;</a></h3>
+<div class="arithmatex">\[\boxed{
+\text{GM} \;\ge\; \frac{M_S}{M_S - 1}, \qquad
+\text{PM} \;\ge\; 2\arcsin\!\frac{1}{2M_S} \;\ge\; \frac{1}{M_S} \;\text{(rad)}
+}\]</div>
+<p>Analogously, <span class="arithmatex">\(M_T\)</span> implies <span class="arithmatex">\(\text{PM} \ge 2\arcsin\!\dfrac{1}{2M_T}\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Interpretation</p>
+<p>Large peaks <span class="arithmatex">\(\Rightarrow\)</span> small margins <span class="arithmatex">\(\Rightarrow\)</span> fragile loop. The bound is tight: a system touching the disk of radius <span class="arithmatex">\(1/M_S\)</span> centred at <span class="arithmatex">\(-1\)</span> in the Nyquist plane achieves equality.</p>
+</div>
+<h3 id="23-typical-design-targets">2.3 Typical design targets<a class="headerlink" href="#23-typical-design-targets" title="Anchor link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Recommended upper bound</th>
+<th>Rough dB equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(M_S\)</span></td>
+<td><span class="arithmatex">\(\lesssim 2\)</span></td>
+<td><span class="arithmatex">\(\approx 6\)</span> dB</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(M_T\)</span></td>
+<td><span class="arithmatex">\(\lesssim 1.25\)</span></td>
+<td><span class="arithmatex">\(\approx 2\)</span> dB</td>
+</tr>
+</tbody>
+</table>
+<p>Keeping <span class="arithmatex">\(M_S \lesssim 2\)</span> ensures GM <span class="arithmatex">\(\ge 2\)</span> and PM <span class="arithmatex">\(\ge 29°\)</span>; this is a widely used rule of thumb.</p>
+<hr />
+<h2 id="3-bandwidth">3. Bandwidth<a class="headerlink" href="#3-bandwidth" title="Anchor link to this section">&para;</a></h2>
+<h3 id="31-definition-via-s-preferred">3.1 Definition via <span class="arithmatex">\(S\)</span> (preferred)<a class="headerlink" href="#31-definition-via-s-preferred" title="Anchor link to this section">&para;</a></h3>
+<p>The <strong>closed-loop bandwidth</strong> <span class="arithmatex">\(\omega_B\)</span> is the lowest frequency at which <span class="arithmatex">\(|S(j\omega)|\)</span> first crosses <span class="arithmatex">\(1/\sqrt{2}\)</span> (<span class="arithmatex">\(-3\)</span> dB) from below:</p>
+<div class="arithmatex">\[\boxed{\omega_B = \min\bigl\{\omega : |S(j\omega)| \ge 1/\sqrt{2}\bigr\}.}\]</div>
+<p>This definition is preferred because <span class="arithmatex">\(S\)</span> governs tracking and disturbance rejection — the primary performance objectives.</p>
+<h3 id="32-definition-via-t">3.2 Definition via <span class="arithmatex">\(T\)</span><a class="headerlink" href="#32-definition-via-t" title="Anchor link to this section">&para;</a></h3>
+<p>An alternative is <span class="arithmatex">\(\omega_{BT}\)</span>, the highest frequency at which <span class="arithmatex">\(|T(j\omega)|\)</span> first drops to <span class="arithmatex">\(1/\sqrt{2}\)</span> from above. This can be misleading for non-minimum-phase or poorly damped systems.</p>
+<h3 id="33-ordering-with-crossover-frequency">3.3 Ordering with crossover frequency<a class="headerlink" href="#33-ordering-with-crossover-frequency" title="Anchor link to this section">&para;</a></h3>
+<p>The three characteristic frequencies satisfy</p>
+<div class="arithmatex">\[
+\omega_B \;\le\; \omega_c \;\le\; \omega_{BT},
+\]</div>
+<p>where <span class="arithmatex">\(\omega_c\)</span> is the gain-crossover frequency of <span class="arithmatex">\(L\)</span>. The inequalities become equalities only for a flat loop-gain profile.</p>
+<div class="admonition tip">
+<p class="admonition-title">Rule of thumb</p>
+<p>If <span class="arithmatex">\(M_S \approx 1.6\)</span>–<span class="arithmatex">\(2\)</span>, then <span class="arithmatex">\(\omega_B \approx 0.5\,\omega_c\)</span> to <span class="arithmatex">\(0.8\,\omega_c\)</span> is typical. Designing for a target bandwidth is equivalent to specifying where the loop gain crosses unity — subject to all the constraints below.</p>
+</div>
+<hr />
+<h2 id="4-the-waterbed-effect-bodes-integral-formulas">4. The Waterbed Effect — Bode's Integral Formulas<a class="headerlink" href="#4-the-waterbed-effect-bodes-integral-formulas" title="Anchor link to this section">&para;</a></h2>
+<p>The identity <span class="arithmatex">\(S + T = 1\)</span> and the analytic constraints of causality/stability force a conservation law on <span class="arithmatex">\(|S(j\omega)|\)</span>: you cannot push it down everywhere simultaneously.</p>
+<h3 id="41-bode-sensitivity-integral-stable-open-loop">4.1 Bode sensitivity integral (stable open-loop)<a class="headerlink" href="#41-bode-sensitivity-integral-stable-open-loop" title="Anchor link to this section">&para;</a></h3>
+<p>For a loop with open-loop-stable <span class="arithmatex">\(L\)</span> and relative degree <span class="arithmatex">\(\ge 2\)</span>:</p>
+<div class="arithmatex">\[\boxed{\int_0^\infty \ln|S(j\omega)|\,d\omega \;=\; \pi \sum_k \operatorname{Re}(p_k),}\]</div>
+<p>where <span class="arithmatex">\(\{p_k\}\)</span> are any <strong>unstable open-loop poles</strong> (RHP poles of <span class="arithmatex">\(L\)</span>). For a stable loop the right-hand side is zero; for an unstable loop it is strictly positive.</p>
+<p><strong>Essence:</strong> the "area" of <span class="arithmatex">\(\ln|S|\)</span> across frequency is fixed. Pushing <span class="arithmatex">\(|S|\)</span> below 1 (dB <span class="arithmatex">\(&lt; 0\)</span>) in a band of high-performance frequencies forces <span class="arithmatex">\(|S| &gt; 1\)</span> (a peak) at other frequencies. Unstable poles make the forced peak even larger.</p>
+<h3 id="42-freudenberglooze-formula-rhp-zeros">4.2 Freudenberg–Looze formula (RHP zeros)<a class="headerlink" href="#42-freudenberglooze-formula-rhp-zeros" title="Anchor link to this section">&para;</a></h3>
+<p>For a RHP zero <span class="arithmatex">\(z &gt; 0\)</span> of the plant, any stabilizing controller must satisfy</p>
+<div class="arithmatex">\[\boxed{\int_0^\infty \ln|S(j\omega)|\,\frac{2z}{z^2+\omega^2}\,d\omega \;=\; \pi \ln\!\left|B_p^{-1}(z)\right|,}\]</div>
+<p>where <span class="arithmatex">\(B_p\)</span> is the Blaschke product formed from the unstable plant poles <span class="arithmatex">\(\{p_k\}\)</span>.</p>
+<p><strong>Essence:</strong> the Poisson weight <span class="arithmatex">\(2z/(z^2+\omega^2)\)</span> concentrates near <span class="arithmatex">\(\omega \approx z\)</span>, so a RHP zero forces a sensitivity peak in the vicinity of <span class="arithmatex">\(z\)</span>. A nearby RHP pole amplifies the obligatory peak further via the Blaschke factor.</p>
+<div class="admonition warning">
+<p class="admonition-title">Waterbed is unavoidable</p>
+<p>No clever controller can escape the waterbed: it is a consequence of analyticity (the Poisson integral formula), not a limitation of any particular design method.</p>
+</div>
+<hr />
+<h2 id="5-interpolation-conditions-for-internal-stability">5. Interpolation Conditions for Internal Stability<a class="headerlink" href="#5-interpolation-conditions-for-internal-stability" title="Anchor link to this section">&para;</a></h2>
+<p>Any internally stabilizing controller must respect the following pointwise constraints on <span class="arithmatex">\(S\)</span> and <span class="arithmatex">\(T\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Plant feature</th>
+<th>Constraint on <span class="arithmatex">\(S\)</span></th>
+<th>Constraint on <span class="arithmatex">\(T\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RHP zero <span class="arithmatex">\(z\)</span> of <span class="arithmatex">\(G\)</span></td>
+<td><span class="arithmatex">\(S(z) = 1\)</span></td>
+<td><span class="arithmatex">\(T(z) = 0\)</span></td>
+</tr>
+<tr>
+<td>RHP pole <span class="arithmatex">\(p\)</span> of <span class="arithmatex">\(G\)</span></td>
+<td><span class="arithmatex">\(S(p) = 0\)</span></td>
+<td><span class="arithmatex">\(T(p) = 1\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="arithmatex">\[\boxed{S(z) = 1 \text{ (RHP zero)}, \qquad T(p) = 1 \text{ (RHP pole)}.}\]</div>
+<div class="admonition note">
+<p class="admonition-title">Why these conditions hold</p>
+<p>For internal stability the controller must cancel any unstable pole of <span class="arithmatex">\(G\)</span> in the closed loop, but it must <strong>not</strong> cancel <span class="arithmatex">\(G\)</span>'s RHP zeros or poles by pole-zero cancellation in <span class="arithmatex">\(L\)</span> (hidden instabilities). The interpolation conditions are the precise algebraic consequence of this requirement.</p>
+</div>
+<p>These constraints, combined with the waterbed integrals, are the mathematical source of all subsequent lower bounds.</p>
+<hr />
+<h2 id="6-lower-bounds-on-sensitivity-peaks">6. Lower Bounds on Sensitivity Peaks<a class="headerlink" href="#6-lower-bounds-on-sensitivity-peaks" title="Anchor link to this section">&para;</a></h2>
+<h3 id="61-simultaneous-rhp-pole-and-zero">6.1 Simultaneous RHP pole and zero<a class="headerlink" href="#61-simultaneous-rhp-pole-and-zero" title="Anchor link to this section">&para;</a></h3>
+<p>If the plant has a RHP zero <span class="arithmatex">\(z\)</span> and a RHP pole <span class="arithmatex">\(p\)</span> (with <span class="arithmatex">\(z \ne p\)</span>), then <strong>every</strong> stabilizing controller satisfies</p>
+<div class="arithmatex">\[\boxed{\norm{S}_\infty \;\ge\; \frac{|z+\bar{p}|}{|z-p|}, \qquad \norm{T}_\infty \;\ge\; \frac{|z+\bar{p}|}{|z-p|}.}\]</div>
+<p>When <span class="arithmatex">\(z\)</span> and <span class="arithmatex">\(p\)</span> are both real and positive this simplifies to <span class="arithmatex">\((z+p)/|z-p|\)</span>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Close RHP pole–zero pairs are catastrophic</p>
+<p>As <span class="arithmatex">\(z \to p\)</span> the bound <span class="arithmatex">\(\to \infty\)</span>: a plant with nearly coincident RHP pole and zero cannot be controlled without a very large unavoidable closed-loop peak, regardless of controller sophistication.</p>
+</div>
+<h3 id="62-weighted-sensitivity">6.2 Weighted sensitivity<a class="headerlink" href="#62-weighted-sensitivity" title="Anchor link to this section">&para;</a></h3>
+<p>With a performance weight <span class="arithmatex">\(W_p(s)\)</span>, the constraint <span class="arithmatex">\(S(z) = 1\)</span> at a RHP zero immediately gives</p>
+<div class="arithmatex">\[
+\norm{W_p S}_\infty \;\ge\; |W_p(z)|.
+\]</div>
+<p>If <span class="arithmatex">\(W_p\)</span> is large at the RHP zero frequency, the weighted performance objective is fundamentally limited. The Blaschke factor for RHP poles makes the bound tighter still.</p>
+<hr />
+<h2 id="7-time-delay-and-bandwidth">7. Time Delay and Bandwidth<a class="headerlink" href="#7-time-delay-and-bandwidth" title="Anchor link to this section">&para;</a></h2>
+<p>A pure time delay <span class="arithmatex">\(e^{-\theta s}\)</span> in the loop acts like an <strong>all-pass</strong> with phase <span class="arithmatex">\(-\theta\omega\)</span>. At crossover <span class="arithmatex">\(\omega_c\)</span> it contributes phase <span class="arithmatex">\(-\theta\omega_c\)</span> radians of additional lag, so:</p>
+<ul>
+<li>Phase margin consumed by delay: <span class="arithmatex">\(\theta\omega_c\)</span> (rad).</li>
+<li>To maintain adequate PM the crossover must satisfy <span class="arithmatex">\(\omega_c \lesssim \text{PM}_{\text{budget}}/\theta\)</span>.</li>
+<li>A pure delay is also equivalent (for small <span class="arithmatex">\(\theta\)</span>) to a cluster of RHP zeros near <span class="arithmatex">\(1/\theta\)</span>; the Freudenberg–Looze formula then implies a forced sensitivity peak near <span class="arithmatex">\(1/\theta\)</span>.</li>
+</ul>
+<div class="arithmatex">\[\boxed{\omega_B \;\lesssim\; \frac{1}{\theta}.}\]</div>
+<div class="admonition info">
+<p class="admonition-title">Practical impact</p>
+<p>A 100 ms time delay (e.g. a network or sensor delay) hard-limits the achievable bandwidth to roughly 10 rad/s — independent of how powerful the controller is.</p>
+</div>
+<hr />
+<h2 id="8-disturbances-and-bandwidth">8. Disturbances and Bandwidth<a class="headerlink" href="#8-disturbances-and-bandwidth" title="Anchor link to this section">&para;</a></h2>
+<p>Disturbance rejection at frequency <span class="arithmatex">\(\omega_d\)</span> requires <span class="arithmatex">\(|S(j\omega_d)|\)</span> to be small, which (since <span class="arithmatex">\(S = 1/(1+L)\)</span>) demands <span class="arithmatex">\(|L(j\omega_d)| \gg 1\)</span>.</p>
+<div class="arithmatex">\[\boxed{\text{Reject disturbances up to } \omega_d \;\Longrightarrow\; \omega_B \;\gtrsim\; \omega_d.}\]</div>
+<p>Disturbances set a <strong>lower bound</strong> on bandwidth, just as stability margins, RHP zeros, and delays set upper bounds. When both constraints are active simultaneously, the feasible bandwidth window can be narrow or even empty.</p>
+<div class="admonition note">
+<p class="admonition-title">Combined constraint</p>
+<p>If disturbances require <span class="arithmatex">\(\omega_B &gt; \omega_d\)</span> and a RHP zero requires <span class="arithmatex">\(\omega_B &lt; z\)</span>, feasibility demands <span class="arithmatex">\(\omega_d &lt; z\)</span>. A plant whose dominant disturbance frequency exceeds its first RHP zero frequency is fundamentally difficult to control.</p>
+</div>
+<hr />
+<h2 id="9-actuator-saturation">9. Actuator Saturation<a class="headerlink" href="#9-actuator-saturation" title="Anchor link to this section">&para;</a></h2>
+<p>Saturation is a nonlinear constraint, but its linear-regime implication is straightforward. The input to the plant is</p>
+<div class="arithmatex">\[
+u = K S\, r - K S G_d\, d \quad \text{(schematically)},
+\]</div>
+<p>where <span class="arithmatex">\(G_d\)</span> is the disturbance-to-output path. To guarantee <span class="arithmatex">\(|u(t)| \le u_{\max}\)</span> for expected reference and disturbance signals:</p>
+<div class="arithmatex">\[\boxed{\norm{KS}_\infty \cdot \norm{r}_\infty \;\le\; u_{\max}, \qquad \norm{KSG_d}_\infty \cdot \norm{d}_\infty \;\le\; u_{\max}.}\]</div>
+<div class="admonition info">
+<p class="admonition-title">Plant gain and saturation</p>
+<p>If <span class="arithmatex">\(|G(j\omega)|\)</span> is small at a frequency where performance demands large <span class="arithmatex">\(|L(j\omega)| = |G(j\omega)K(j\omega)|\)</span>, then <span class="arithmatex">\(|K(j\omega)|\)</span> — and hence <span class="arithmatex">\(|u|\)</span> — must be large, risking saturation. In other words, a plant with low gain at the required control bandwidth forces high controller gain, which saturates the actuator. This caps the achievable bandwidth to the region where <span class="arithmatex">\(|G|\)</span> is not too small.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Saturation invalidates linear analysis</p>
+<p>Once saturation occurs the loop is nonlinear; the linear bounds above are necessary conditions only. Anti-windup and input-constrained optimization (e.g. MPC) are needed for a rigorous treatment.</p>
+</div>
+<hr />
+<h2 id="10-mimo-directionality">10. MIMO Directionality<a class="headerlink" href="#10-mimo-directionality" title="Anchor link to this section">&para;</a></h2>
+<h3 id="101-singular-value-decomposition-and-gain-directions">10.1 Singular value decomposition and gain directions<a class="headerlink" href="#101-singular-value-decomposition-and-gain-directions" title="Anchor link to this section">&para;</a></h3>
+<p>For a MIMO plant <span class="arithmatex">\(G(j\omega) \in \mathbb{C}^{p \times m}\)</span> the gain depends on the direction of the input vector. The SVD</p>
+<div class="arithmatex">\[
+G = U \Sigma V^*
+\]</div>
+<p>reveals two extreme gains at each frequency:</p>
+<ul>
+<li><span class="arithmatex">\(\bar\sigma(G)\)</span>: <strong>maximum singular value</strong> — gain in the "easy" (high-gain) input direction.</li>
+<li><span class="arithmatex">\(\underline\sigma(G)\)</span>: <strong>minimum singular value</strong> — gain in the "hard" (low-gain) input direction.</li>
+</ul>
+<p>Unlike SISO, a single scalar gain is insufficient to characterize a MIMO loop.</p>
+<h3 id="102-condition-number">10.2 Condition number<a class="headerlink" href="#102-condition-number" title="Anchor link to this section">&para;</a></h3>
+<div class="arithmatex">\[\boxed{\gamma(G) = \frac{\bar\sigma(G)}{\underline\sigma(G)} \;\ge\; 1.}\]</div>
+<ul>
+<li><span class="arithmatex">\(\gamma = 1\)</span>: perfectly isotropic plant, equally easy to control in all directions.</li>
+<li><span class="arithmatex">\(\gamma \gg 1\)</span>: <strong>ill-conditioned</strong> plant; strongly directional; some input directions are very ineffective.</li>
+</ul>
+<p><strong>Computing <span class="arithmatex">\(\gamma\)</span>:</strong> evaluate the SVD of <span class="arithmatex">\(G(j\omega)\)</span> numerically at each frequency. A cheaper approximation uses the <strong>Relative Gain Array</strong> (RGA):</p>
+<div class="arithmatex">\[
+\Lambda(G) = G \odot (G^{-1})^\transpose,
+\]</div>
+<p>whose element magnitudes correlate with ill-conditioning. The <strong>minimized condition number</strong> <span class="arithmatex">\(\gamma^*\)</span>, optimized over diagonal input/output scalings, is a more robust-to-scaling indicator and should be used when input/output units differ.</p>
+<h3 id="103-design-implications-of-directionality">10.3 Design implications of directionality<a class="headerlink" href="#103-design-implications-of-directionality" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>The closed-loop bandwidth may differ substantially between input/output directions.</li>
+<li>High-gain directions may be well controlled while low-gain directions are sluggish or unstable.</li>
+<li>MIMO RHP zeros and poles carry a <strong>direction</strong> in addition to a location, further constraining achievable performance.</li>
+</ul>
+<hr />
+<h2 id="11-input-multiplicative-uncertainty-and-condition-number">11. Input Multiplicative Uncertainty and Condition Number<a class="headerlink" href="#11-input-multiplicative-uncertainty-and-condition-number" title="Anchor link to this section">&para;</a></h2>
+<p>Model uncertainty at the plant input takes the form <span class="arithmatex">\(G_\Delta = G(I + \Delta_I)\)</span>, <span class="arithmatex">\(\norm{\Delta_I}_\infty \le \bar\delta_I(\omega)\)</span>. Robust stability requires</p>
+<div class="arithmatex">\[\boxed{\norm{W_I T_I}_\infty \;\le\; 1,}\]</div>
+<p>where <span class="arithmatex">\(T_I = G K (I + GK)^{-1}\)</span> is the input complementary sensitivity and <span class="arithmatex">\(W_I\)</span> weights the uncertainty level.</p>
+<div class="admonition warning">
+<p class="admonition-title">Ill-conditioned plants amplify input uncertainty</p>
+<p>For a plant with large condition number <span class="arithmatex">\(\gamma\)</span>, an input perturbation <span class="arithmatex">\(\Delta_I\)</span> of size <span class="arithmatex">\(\epsilon\)</span> can rotate the effective loop gain by an amount proportional to <span class="arithmatex">\(\gamma \epsilon\)</span>. This forces <span class="arithmatex">\(\norm{W_I T_I}_\infty\)</span> to be large even for modest uncertainty levels, severely restricting the achievable bandwidth and robust performance. The combination of <strong>high condition number + input uncertainty</strong> is one of the most challenging MIMO control scenarios.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Design remedy</p>
+<p>Pre-conditioning (input/output decoupling, singular-value-based loop shaping, or LQG/LTR with appropriate noise models) can reduce the effective condition number seen by the controller, relaxing the robust-performance constraint.</p>
+</div>
+<hr />
+<h2 id="12-summary-table">12. Summary Table<a class="headerlink" href="#12-summary-table" title="Anchor link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Limitation source</th>
+<th>Effect on achievable performance</th>
+<th>Key formula / indicator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak <span class="arithmatex">\(M_S = \norm{S}_\infty\)</span></td>
+<td>Limits minimum gain/phase margins</td>
+<td>GM <span class="arithmatex">\(\ge M_S/(M_S{-}1)\)</span>, PM <span class="arithmatex">\(\ge 2\arcsin(1/2M_S)\)</span></td>
+</tr>
+<tr>
+<td>Peak <span class="arithmatex">\(M_T = \norm{T}_\infty\)</span></td>
+<td>Limits phase margin via <span class="arithmatex">\(T\)</span></td>
+<td>PM <span class="arithmatex">\(\ge 2\arcsin(1/2M_T)\)</span></td>
+</tr>
+<tr>
+<td>Bandwidth definition</td>
+<td><span class="arithmatex">\(\omega_B \le \omega_c \le \omega_{BT}\)</span></td>
+<td>Prefer <span class="arithmatex">\(S\)</span>-based <span class="arithmatex">\(\omega_B\)</span></td>
+</tr>
+<tr>
+<td>Waterbed (stable loop)</td>
+<td>Area of $\ln</td>
+<td>S</td>
+</tr>
+<tr>
+<td>RHP zero <span class="arithmatex">\(z\)</span></td>
+<td><span class="arithmatex">\(S(z)=1\)</span>, caps bandwidth, forces peak near <span class="arithmatex">\(z\)</span></td>
+<td>FL integral; <span class="arithmatex">\(\omega_B \lesssim z\)</span></td>
+</tr>
+<tr>
+<td>RHP pole <span class="arithmatex">\(p\)</span></td>
+<td><span class="arithmatex">\(T(p)=1\)</span>, forces high gain at <span class="arithmatex">\(p\)</span>, raises peak</td>
+<td>Bode integral <span class="arithmatex">\(\propto \operatorname{Re}(p)\)</span></td>
+</tr>
+<tr>
+<td>RHP pole + zero</td>
+<td>Unavoidable peak $\ge (z+p)/</td>
+<td>z-p</td>
+</tr>
+<tr>
+<td>Time delay <span class="arithmatex">\(\theta\)</span></td>
+<td>Hard upper bound on bandwidth</td>
+<td><span class="arithmatex">\(\omega_B \lesssim 1/\theta\)</span></td>
+</tr>
+<tr>
+<td>Disturbances at <span class="arithmatex">\(\omega_d\)</span></td>
+<td>Lower bound on bandwidth</td>
+<td><span class="arithmatex">\(\omega_B \gtrsim \omega_d\)</span></td>
+</tr>
+<tr>
+<td>Actuator saturation</td>
+<td>Caps controller gain, hence bandwidth</td>
+<td><span class="arithmatex">\(\norm{KS}_\infty \cdot \norm{r}_\infty \le u_{\max}\)</span></td>
+</tr>
+<tr>
+<td>MIMO directionality</td>
+<td>Direction-dependent bandwidth/performance</td>
+<td><span class="arithmatex">\(\gamma(G) = \bar\sigma/\underline\sigma\)</span></td>
+</tr>
+<tr>
+<td>Input multiplicative uncertainty</td>
+<td>Restricts robust performance for large <span class="arithmatex">\(\gamma\)</span></td>
+<td><span class="arithmatex">\(\norm{W_I T_I}_\infty &lt; 1\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13-worked-computations">13. Worked Computations<a class="headerlink" href="#13-worked-computations" title="Anchor link to this section">&para;</a></h2>
+<p>The cell below computes the sensitivity and complementary sensitivity for a non-minimum-phase plant, verifies the interpolation condition <span class="arithmatex">\(S(z)=1\)</span>, prints the peaks, and identifies the bandwidth capped below the RHP zero.</p>
+<div class="language-python pyrun highlight"><span class="filename">Limits from a RHP zero: S(z)=1, sensitivity peak, capped bandwidth</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4000</span><span class="p">);</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">w</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Plant with a RHP zero z=2 (non-minimum phase), stabilized by a gain</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">z</span> <span class="o">=</span> <span class="mf">2.0</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">G</span>  <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span> <span class="o">+</span> <span class="n">z</span><span class="p">)</span> <span class="o">/</span> <span class="p">((</span><span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">Kc</span> <span class="o">=</span> <span class="mf">0.6</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">L</span>  <span class="o">=</span> <span class="n">Kc</span> <span class="o">*</span> <span class="n">G</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">S</span>  <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">L</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">T</span>  <span class="o">=</span> <span class="n">L</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">L</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># Interpolation condition: S(z) = 1 at the RHP zero</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">Sz</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">Kc</span> <span class="o">*</span> <span class="p">((</span><span class="o">-</span><span class="n">z</span> <span class="o">+</span> <span class="n">z</span><span class="p">)</span> <span class="o">/</span> <span class="p">((</span><span class="n">z</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))))</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;interpolation:  S(z) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">Sz</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">&quot; (must equal 1 at a RHP zero)&quot;</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;peaks:  ||S||inf =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">&quot;  ||T||inf =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># bandwidth: first frequency where |S| crosses 1/sqrt(2) from below</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;bandwidth omega_B (|S|=0.707) ~&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">&quot;rad/s  (capped below the RHP zero z=2)&quot;</span><span class="p">)</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">a2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">a1</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;|S|&#39;</span><span class="p">);</span> <span class="n">a1</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;|T|&#39;</span><span class="p">)</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="n">a1</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">);</span> <span class="n">a1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;rad/s&#39;</span><span class="p">);</span> <span class="n">a1</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">a1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Sensitivity peaks&#39;</span><span class="p">)</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="n">a2</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S</span><span class="p">));</span> <span class="n">a2</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;RHP zero z=</span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="n">a2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;rad/s&#39;</span><span class="p">);</span> <span class="n">a2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;|S|: bandwidth capped below z&#39;</span><span class="p">);</span> <span class="n">a2</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Things to try</p>
+<p>Move the RHP zero <code>z</code> closer to the desired bandwidth (e.g. set <code>z = 0.5</code>) and observe how the sensitivity peak <span class="arithmatex">\(\norm{S}_\infty\)</span> grows and the achievable <span class="arithmatex">\(\omega_B\)</span> is forced even lower — a direct demonstration of the Freudenberg–Looze bound.</p>
+</div>
+<hr />
+<p>The collapsed cell below numerically verifies Bode's sensitivity integral for both a stable and an unstable open-loop system.</p>
+<div class="language-python pyrun collapsed highlight"><span class="filename">Waterbed effect: the area of ln|S| is conserved</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Dense linear grid for the Bode sensitivity integral</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">200000</span><span class="p">);</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">w</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">bode_integral</span><span class="p">(</span><span class="n">S</span><span class="p">):</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S</span><span class="p">));</span> <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">y</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">w</span><span class="p">)))</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># (1) open-loop STABLE, minimum-phase, roll-off -&gt; integral ~ 0</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">S1</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="mi">200</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">((</span><span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)))</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># (2) one unstable pole p = 1, stabilized -&gt; integral = pi * Re(p)</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">p</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">S2</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="mi">300</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">((</span><span class="n">s</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)))</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;stable   loop : integral ln|S| dw =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">bode_integral</span><span class="p">(</span><span class="n">S1</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">&quot; (Bode formula: 0)&quot;</span><span class="p">)</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;unstable pole : integral ln|S| dw =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">bode_integral</span><span class="p">(</span><span class="n">S2</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>      <span class="s2">&quot; (Bode formula: pi*Re(p) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">&quot;)&quot;</span><span class="p">)</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">800</span><span class="p">);</span> <span class="n">sl</span> <span class="o">=</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">wl</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">S1p</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="p">(</span><span class="n">sl</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">sl</span> <span class="o">/</span> <span class="mi">200</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">((</span><span class="n">sl</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">sl</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)))</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="n">S2p</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">*</span> <span class="p">(</span><span class="n">sl</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">sl</span> <span class="o">/</span> <span class="mi">300</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">((</span><span class="n">sl</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">sl</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)))</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S1p</span><span class="p">)),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;stable loop&#39;</span><span class="p">)</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">S2p</span><span class="p">)),</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;unstable pole p=</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s1">g</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;rad/s&#39;</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;|S| [dB]&#39;</span><span class="p">)</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Waterbed: positive log-sensitivity area must be balanced&#39;</span><span class="p">)</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../mu-synthesis/" class="md-footer__link md-footer__link--prev" aria-label="Previous: μ-Synthesis &amp; H∞ Loop-Shaping">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                μ-Synthesis & H∞ Loop-Shaping
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../model-reduction/" class="md-footer__link md-footer__link--next" aria-label="Next: Model Order Reduction">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Model Order Reduction
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="" target="_blank" rel="noopener" title="Optimal Control" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+      
+        <script src="../../javascripts/pyodide-run.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1947 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study notes and learning goals for the Optimal Control (ORR) exam.">
+      
+      
+        <meta name="author" content="jsembasta">
+      
+      
+        <link rel="canonical" href="https://basta.github.io/ORR-study/chapters/robust-uncertainty/">
+      
+      
+        <link rel="prev" href="../lqg-ltr/">
+      
+      
+        <link rel="next" href="../hinfinity-design/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Modeling Uncertainty & Robust Stability - Optimal Control — Exam Study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#modeling-uncertainty-robust-stability" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Optimal Control — Exam Study" class="md-header__button md-logo" aria-label="Optimal Control — Exam Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Optimal Control — Exam Study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Modeling Uncertainty & Robust Stability
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Chapters
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../authoring/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How to add a page
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Optimal Control — Exam Study" class="md-nav__button md-logo" aria-label="Optimal Control — Exam Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Optimal Control — Exam Study
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lq-optimal-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LQ Optimal Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dynamic-programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Programming & Bellman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calculus-of-variations-lqr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calculus of Variations & LQR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pontryagin-time-optimal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pontryagin & Time-Optimal Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numerical-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerical Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lqg-ltr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stochastic LQR, LQG & LTR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeling Uncertainty & Robust Stability
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeling Uncertainty & Robust Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-uncertainty-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Uncertainty Models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Uncertainty Models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-additive-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Additive uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-input-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Input-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-output-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Output-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-inverse-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Inverse forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-linear-fractional-transformations-lft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Linear Fractional Transformations (LFT)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Linear Fractional Transformations (LFT)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-m-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The M–Δ diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-h_infty-norm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The \(H_\infty\) Norm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The \(H_\infty\) Norm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-siso-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 SISO definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-mimo-definition-and-svd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 MIMO definition and SVD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-svd-vs-eigendecomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 SVD vs eigendecomposition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-robust-stability-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Robust Stability Conditions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Robust Stability Conditions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-output-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Output-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-additive-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Additive uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-input-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Input-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-robust-stability-via-the-small-gain-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Robust Stability via the Small-Gain Theorem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Robust Stability via the Small-Gain Theorem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-connection-to-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Connection to §4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-robust-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Robust Performance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Robust Performance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-nominal-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Nominal performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-robust-performance-under-output-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Robust performance under output-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-conservative-h_infty-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Conservative \(H_\infty\) bound
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worked-example-multiplicative-uncertainty-and-the-robust-stability-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: Multiplicative uncertainty and the robust-stability test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-svd-vs-eigendecomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix: SVD vs eigendecomposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hinfinity-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H∞ Control Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mu-synthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    μ-Synthesis & H∞ Loop-Shaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance-limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-reduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Order Reduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to add a page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-uncertainty-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Uncertainty Models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Uncertainty Models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-additive-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Additive uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-input-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Input-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-output-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Output-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-inverse-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Inverse forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-linear-fractional-transformations-lft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Linear Fractional Transformations (LFT)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Linear Fractional Transformations (LFT)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-m-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The M–Δ diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-h_infty-norm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The \(H_\infty\) Norm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The \(H_\infty\) Norm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-siso-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 SISO definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-mimo-definition-and-svd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 MIMO definition and SVD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-svd-vs-eigendecomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 SVD vs eigendecomposition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-robust-stability-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Robust Stability Conditions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Robust Stability Conditions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-output-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Output-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-additive-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Additive uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-input-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Input-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-robust-stability-via-the-small-gain-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Robust Stability via the Small-Gain Theorem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Robust Stability via the Small-Gain Theorem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-connection-to-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Connection to §4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-robust-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Robust Performance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Robust Performance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-nominal-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Nominal performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-robust-performance-under-output-multiplicative-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Robust performance under output-multiplicative uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-conservative-h_infty-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Conservative \(H_\infty\) bound
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worked-example-multiplicative-uncertainty-and-the-robust-stability-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: Multiplicative uncertainty and the robust-stability test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-svd-vs-eigendecomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix: SVD vs eigendecomposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="modeling-uncertainty-robust-stability">Modeling Uncertainty &amp; Robust Stability<a class="headerlink" href="#modeling-uncertainty-robust-stability" title="Anchor link to this section">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Learning goals</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Knowledge (remember &amp; understand)</label><label for="__tabbed_1_2">Skills (apply the knowledge)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Describe uncertainty in a linear model in the frequency domain using a weighting filter <span class="arithmatex">\(W\)</span> and a norm-bounded <span class="arithmatex">\(\Delta\)</span> term. Discuss additive, input-multiplicative, and output-multiplicative uncertainty models and their inverse forms.</li>
+<li>Explain Linear Fractional Transformation (LFT) as a unifying framework for modeling uncertainty.</li>
+<li>Define the <span class="arithmatex">\(H_\infty\)</span> norm of a system, both SISO and MIMO. In the MIMO case relate it to the SVD; be ready to explain the SVD itself and the difference between SVD and eigendecomposition.</li>
+<li>State the conditions of robust (closed-loop) stability for additive or multiplicative uncertainty — as a frequency-wise inequality and via the <span class="arithmatex">\(H_\infty\)</span> norm of a closed-loop transfer function.</li>
+<li>State robust stability within the LFT framework (small-gain theorem).</li>
+<li>State robust performance under multiplicative uncertainty and how it can be approximated by a bound on the <span class="arithmatex">\(H_\infty\)</span> norm of a related closed-loop transfer function.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<ul>
+<li>Build an uncertain-system model (nominal plant + weighting filter + uncertainty structure), design a reasonable controller, and check robust stability and robust performance.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<hr />
+<h2 id="1-uncertainty-models">1. Uncertainty Models<a class="headerlink" href="#1-uncertainty-models" title="Anchor link to this section">&para;</a></h2>
+<p>Real plants differ from their nominal models. Rather than describing a single perturbed plant, we describe a <strong>set</strong> of possible plants by parameterising the deviation through a stable shaping filter <span class="arithmatex">\(W(s)\)</span> and a norm-bounded perturbation <span class="arithmatex">\(\Delta\)</span>.</p>
+<p>The filter <span class="arithmatex">\(W(s)\)</span> captures the <strong>frequency profile</strong> of the uncertainty: typically small at low frequencies (where the model is accurate) and growing at high frequencies (where unmodelled dynamics, resonances, and actuator roll-off dominate).</p>
+<p>The perturbation <span class="arithmatex">\(\Delta\)</span> is any stable transfer function (or transfer matrix) satisfying</p>
+<div class="arithmatex">\[\norm{\Delta}_\infty \le 1.\]</div>
+<p>The perturbed plant <span class="arithmatex">\(G_p\)</span> belongs to the uncertainty set for <strong>every</strong> such <span class="arithmatex">\(\Delta\)</span>.</p>
+<h3 id="11-additive-uncertainty">1.1 Additive uncertainty<a class="headerlink" href="#11-additive-uncertainty" title="Anchor link to this section">&para;</a></h3>
+<div class="arithmatex">\[\boxed{G_p = G + W\Delta}\]</div>
+<p>The perturbation is <strong>absolute</strong>: <span class="arithmatex">\(G_p - G = W\Delta\)</span>. The weight <span class="arithmatex">\(W\)</span> has units of the plant itself and directly bounds how far the perturbed plant can deviate from the nominal at each frequency:</p>
+<div class="arithmatex">\[|G_p(j\omega) - G(j\omega)| \le |W(j\omega)| \quad \forall\, \omega.\]</div>
+<h3 id="12-input-multiplicative-uncertainty">1.2 Input-multiplicative uncertainty<a class="headerlink" href="#12-input-multiplicative-uncertainty" title="Anchor link to this section">&para;</a></h3>
+<div class="arithmatex">\[\boxed{G_p = G\,(I + W\Delta)}\]</div>
+<p>The perturbation enters <strong>at the plant input</strong>. It is <strong>relative</strong> (fractional): the normalised deviation <span class="arithmatex">\(G^{-1}(G_p - G) = W\Delta\)</span>. Appropriate when uncertainty grows with frequency as a fraction of the nominal gain.</p>
+<h3 id="13-output-multiplicative-uncertainty">1.3 Output-multiplicative uncertainty<a class="headerlink" href="#13-output-multiplicative-uncertainty" title="Anchor link to this section">&para;</a></h3>
+<div class="arithmatex">\[\boxed{G_p = (I + W\Delta)\,G}\]</div>
+<p>The perturbation enters <strong>at the plant output</strong>. Again relative. For SISO systems input- and output-multiplicative are equivalent; for MIMO they are not.</p>
+<h3 id="14-inverse-forms">1.4 Inverse forms<a class="headerlink" href="#14-inverse-forms" title="Anchor link to this section">&para;</a></h3>
+<p>The <strong>inverse multiplicative</strong> (input side) is</p>
+<div class="arithmatex">\[G_p = G\,(I + W\Delta)^{-1}\]</div>
+<p>and the <strong>inverse additive</strong> is</p>
+<div class="arithmatex">\[G_p = (G^{-1} + W\Delta)^{-1}.\]</div>
+<p>Inverse forms are useful when uncertainty may <strong>move poles</strong> — including into the right half-plane — or change the number of unstable poles. A standard (non-inverse) multiplicative weight cannot cover perturbations that alter the unstable-pole count, because such a perturbation is not norm-bounded in the standard sense; the inverse form handles this gracefully.</p>
+<div class="admonition note">
+<p class="admonition-title">Relative vs absolute</p>
+<p>Multiplicative uncertainty is <strong>relative</strong> (percentage of nominal gain); additive is <strong>absolute</strong> (engineering-unit deviation). Choose the model whose weight <span class="arithmatex">\(W\)</span> is easiest to fit from plant data or physical reasoning.</p>
+</div>
+<hr />
+<h2 id="2-linear-fractional-transformations-lft">2. Linear Fractional Transformations (LFT)<a class="headerlink" href="#2-linear-fractional-transformations-lft" title="Anchor link to this section">&para;</a></h2>
+<p>Any uncertain closed-loop interconnection can be rearranged by <strong>"pulling out the <span class="arithmatex">\(\Delta\)</span>'s"</strong> into a standard two-port structure called the <strong><span class="arithmatex">\(M\)</span>–<span class="arithmatex">\(\Delta\)</span> form</strong>.</p>
+<h3 id="21-definitions">2.1 Definitions<a class="headerlink" href="#21-definitions" title="Anchor link to this section">&para;</a></h3>
+<p>Let <span class="arithmatex">\(M\)</span> be partitioned as</p>
+<div class="arithmatex">\[M = \begin{bmatrix} M_{11} &amp; M_{12} \\ M_{21} &amp; M_{22} \end{bmatrix}.\]</div>
+<p>The <strong>upper LFT</strong> (perturbation closes the upper loop) is</p>
+<div class="arithmatex">\[F_u(M,\Delta) = M_{22} + M_{21}\Delta\,(I - M_{11}\Delta)^{-1}M_{12},\]</div>
+<p>and the <strong>lower LFT</strong> (controller <span class="arithmatex">\(K\)</span> closes the lower loop) is</p>
+<div class="arithmatex">\[F_l(M,K) = M_{11} + M_{12}K\,(I - M_{22}K)^{-1}M_{21}.\]</div>
+<p>The closed-loop formed by a controller <span class="arithmatex">\(K\)</span> and plant <span class="arithmatex">\(G\)</span> is itself a lower LFT; attaching an uncertainty <span class="arithmatex">\(\Delta\)</span> to that closed loop gives an upper LFT. This nesting means <strong>every</strong> uncertainty model — additive, multiplicative, inverse, mixed — can be embedded in a single <span class="arithmatex">\(M\)</span>–<span class="arithmatex">\(\Delta\)</span> diagram.</p>
+<h3 id="22-the-m-diagram">2.2 The M–Δ diagram<a class="headerlink" href="#22-the-m-diagram" title="Anchor link to this section">&para;</a></h3>
+<p>The Mermaid diagram below shows how all signal paths are reorganised. The known part of the interconnection (nominal plant, controller, weights) is collected into <span class="arithmatex">\(M\)</span>; the unknown part is a block-diagonal <span class="arithmatex">\(\Delta = \operatorname{diag}(\Delta_1,\Delta_2,\ldots)\)</span> collecting all perturbation blocks.</p>
+<pre class="mermaid"><code>graph LR
+    subgraph M ["M  (nominal interconnection)"]
+        M11["M₁₁"]
+        M12["M₁₂"]
+        M21["M₂₁"]
+        M22["M₂₂"]
+    end
+    Delta["Δ (uncertainty)"]
+
+    M11 -- "q (to Δ)" --&gt; Delta
+    Delta -- "p (from Δ)" --&gt; M11
+    ext_in["w (exogenous in)"] --&gt; M21
+    M22 --&gt; ext_out["z (performance out)"]
+    M12 --&gt; M22
+    M21 --&gt; M12</code></pre>
+<div class="admonition info">
+<p class="admonition-title">Why LFT?</p>
+<p>The <span class="arithmatex">\(M\)</span>–<span class="arithmatex">\(\Delta\)</span> form is not merely notational. It enables a <strong>unified</strong> stability and performance analysis: robust stability becomes a property of <span class="arithmatex">\(M\)</span> alone (independent of the specific <span class="arithmatex">\(\Delta\)</span> structure), and the small-gain theorem (§5) can be stated once and applied everywhere.</p>
+</div>
+<hr />
+<h2 id="3-the-h_infty-norm">3. The <span class="arithmatex">\(H_\infty\)</span> Norm<a class="headerlink" href="#3-the-h_infty-norm" title="Anchor link to this section">&para;</a></h2>
+<h3 id="31-siso-definition">3.1 SISO definition<a class="headerlink" href="#31-siso-definition" title="Anchor link to this section">&para;</a></h3>
+<p>For a stable SISO transfer function <span class="arithmatex">\(G(s)\)</span>,</p>
+<div class="arithmatex">\[\boxed{\norm{G}_\infty = \sup_{\omega\in\mathbb{R}} |G(j\omega)|}\]</div>
+<p>This is the <strong>peak of the Bode magnitude plot</strong>. It equals the <span class="arithmatex">\(\mathcal{L}_2\)</span>-induced norm: the worst-case ratio of output energy to input energy over all sinusoidal inputs.</p>
+<h3 id="32-mimo-definition-and-svd">3.2 MIMO definition and SVD<a class="headerlink" href="#32-mimo-definition-and-svd" title="Anchor link to this section">&para;</a></h3>
+<p>For a stable matrix-valued transfer function <span class="arithmatex">\(G(s) \in \mathbb{C}^{p\times m}\)</span>,</p>
+<div class="arithmatex">\[\boxed{\norm{G}_\infty = \sup_{\omega\in\mathbb{R}} \bar{\sigma}\!\left(G(j\omega)\right)}\]</div>
+<p>where <span class="arithmatex">\(\bar{\sigma}(\cdot)\)</span> denotes the <strong>largest singular value</strong>. This is again the worst-case energy gain, now maximised over both frequency and input direction.</p>
+<p><strong>The SVD.</strong> At any fixed frequency, the complex matrix <span class="arithmatex">\(G(j\omega)\)</span> has the factorisation</p>
+<div class="arithmatex">\[G(j\omega) = U\,\Sigma\, V^*,\]</div>
+<p>where <span class="arithmatex">\(U \in \mathbb{C}^{p\times p}\)</span> and <span class="arithmatex">\(V \in \mathbb{C}^{m\times m}\)</span> are <strong>unitary</strong> and <span class="arithmatex">\(\Sigma\)</span> is real, non-negative, diagonal with entries <span class="arithmatex">\(\sigma_1 \ge \sigma_2 \ge \cdots \ge 0\)</span>. The singular values satisfy</p>
+<div class="arithmatex">\[\sigma_i = \sqrt{\lambda_i(G^*G)} \ge 0.\]</div>
+<p>The columns <span class="arithmatex">\(v_i\)</span> of <span class="arithmatex">\(V\)</span> are the <strong>input principal directions</strong> (right singular vectors); the columns <span class="arithmatex">\(u_i\)</span> of <span class="arithmatex">\(U\)</span> are the <strong>output principal directions</strong> (left singular vectors). For an input aligned with <span class="arithmatex">\(v_i\)</span>, the output is <span class="arithmatex">\(\sigma_i u_i\)</span>: gain <span class="arithmatex">\(\sigma_i\)</span> in direction <span class="arithmatex">\(u_i\)</span>.</p>
+<p>The <strong>worst-case gain</strong> over all unit-norm input directions is <span class="arithmatex">\(\bar{\sigma} = \sigma_1\)</span>; the <strong>best-case gain</strong> is <span class="arithmatex">\(\underline{\sigma} = \sigma_{\min}\)</span>.</p>
+<h3 id="33-svd-vs-eigendecomposition">3.3 SVD vs eigendecomposition<a class="headerlink" href="#33-svd-vs-eigendecomposition" title="Anchor link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>SVD</th>
+<th>Eigendecomposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exists for</td>
+<td>Any matrix (incl. non-square)</td>
+<td>Square matrices only</td>
+</tr>
+<tr>
+<td>Singular values / eigenvalues</td>
+<td>Real, <span class="arithmatex">\(\ge 0\)</span></td>
+<td>May be complex</td>
+</tr>
+<tr>
+<td>Left/right factor matrices</td>
+<td>Unitary (<span class="arithmatex">\(U\)</span>, <span class="arithmatex">\(V\)</span>)</td>
+<td>Generally not orthogonal</td>
+</tr>
+<tr>
+<td>Measures gain in</td>
+<td><strong>All</strong> directions</td>
+<td>Only eigen-directions</td>
+</tr>
+<tr>
+<td>Right tool for MIMO gain?</td>
+<td><strong>Yes</strong></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Why eigenvalues are not enough for MIMO gain</p>
+<p>For a non-normal matrix <span class="arithmatex">\(M\)</span>, eigenvalues may all equal 1 while <span class="arithmatex">\(\bar{\sigma}(M) \gg 1\)</span>. The eigenvalue measures gain only along its own eigenvector; for a generic input direction the gain can be arbitrarily different. Singular values — by construction — cover <strong>all</strong> input directions and are therefore the correct tool for MIMO robustness analysis.</p>
+</div>
+<hr />
+<h2 id="4-robust-stability-conditions">4. Robust Stability Conditions<a class="headerlink" href="#4-robust-stability-conditions" title="Anchor link to this section">&para;</a></h2>
+<p>Throughout this section we assume <strong>nominal stability</strong> (the closed loop with <span class="arithmatex">\(\Delta = 0\)</span> is stable). The standard closed-loop signals are the sensitivity <span class="arithmatex">\(S = (I + GK)^{-1}\)</span> and complementary sensitivity <span class="arithmatex">\(T = I - S = GK(I + GK)^{-1}\)</span>.</p>
+<h3 id="41-output-multiplicative-uncertainty">4.1 Output-multiplicative uncertainty<a class="headerlink" href="#41-output-multiplicative-uncertainty" title="Anchor link to this section">&para;</a></h3>
+<p>With <span class="arithmatex">\(G_p = (I + W\Delta)G\)</span> the perturbed loop closes around <span class="arithmatex">\(T\)</span>. By the Nyquist argument (or small-gain, see §5), nominal stability plus</p>
+<div class="arithmatex">\[\norm{W(j\omega)\,T(j\omega)}_\infty &lt; 1\]</div>
+<p>is <strong>necessary and sufficient</strong> for robust stability over all <span class="arithmatex">\(\norm{\Delta}_\infty \le 1\)</span>:</p>
+<div class="arithmatex">\[\boxed{\norm{WT}_\infty &lt; 1 \quad\Longleftrightarrow\quad \text{RS (output multiplicative)}}\]</div>
+<p>Frequency-wise: <span class="arithmatex">\(|W(j\omega)|\,|T(j\omega)| &lt; 1\)</span> for all <span class="arithmatex">\(\omega\)</span>.</p>
+<h3 id="42-additive-uncertainty">4.2 Additive uncertainty<a class="headerlink" href="#42-additive-uncertainty" title="Anchor link to this section">&para;</a></h3>
+<p>With <span class="arithmatex">\(G_p = G + W\Delta\)</span> the relevant closed-loop transfer function is <span class="arithmatex">\(KS\)</span>:</p>
+<div class="arithmatex">\[\boxed{\norm{W K S}_\infty &lt; 1 \quad\Longleftrightarrow\quad \text{RS (additive)}}\]</div>
+<h3 id="43-input-multiplicative-uncertainty">4.3 Input-multiplicative uncertainty<a class="headerlink" href="#43-input-multiplicative-uncertainty" title="Anchor link to this section">&para;</a></h3>
+<p>With <span class="arithmatex">\(G_p = G(I + W\Delta)\)</span> the relevant transfer function is the <strong>input complementary sensitivity</strong></p>
+<div class="arithmatex">\[T_I = KG\,(I + KG)^{-1}.\]</div>
+<p>(For SISO systems <span class="arithmatex">\(T_I = T\)</span>.)</p>
+<div class="arithmatex">\[\boxed{\norm{W T_I}_\infty &lt; 1 \quad\Longleftrightarrow\quad \text{RS (input multiplicative)}}\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Design interpretation</p>
+<ul>
+<li>RS under output-multiplicative uncertainty requires <span class="arithmatex">\(|T|\)</span> to roll off before <span class="arithmatex">\(|W|\)</span> grows large — a <strong>bandwidth constraint</strong>.</li>
+<li>RS under additive uncertainty requires <span class="arithmatex">\(|KS|\)</span> to be small where <span class="arithmatex">\(|W|\)</span> is large — an <strong>actuator effort constraint</strong> at high frequency.</li>
+</ul>
+</div>
+<hr />
+<h2 id="5-robust-stability-via-the-small-gain-theorem">5. Robust Stability via the Small-Gain Theorem<a class="headerlink" href="#5-robust-stability-via-the-small-gain-theorem" title="Anchor link to this section">&para;</a></h2>
+<h3 id="51-statement">5.1 Statement<a class="headerlink" href="#51-statement" title="Anchor link to this section">&para;</a></h3>
+<div class="admonition success">
+<p class="admonition-title">Small-Gain Theorem</p>
+<p>Consider the <span class="arithmatex">\(M\)</span>–<span class="arithmatex">\(\Delta\)</span> feedback interconnection with <span class="arithmatex">\(M\)</span> stable. If
+$<span class="arithmatex">\(\norm{M}_\infty &lt; 1 \quad \text{and} \quad \norm{\Delta}_\infty \le 1,\)</span>$
+then the closed-loop <span class="arithmatex">\(F_u(M,\Delta)\)</span> is <strong>internally stable</strong> for every admissible <span class="arithmatex">\(\Delta\)</span>.</p>
+</div>
+<p>Equivalently: if <span class="arithmatex">\(\norm{M}_\infty \cdot \norm{\Delta}_\infty &lt; 1\)</span>, stability is guaranteed. (The condition <span class="arithmatex">\(\norm{\Delta}_\infty \le 1\)</span> is part of our uncertainty normalisation; absorbing the gain into <span class="arithmatex">\(W\)</span> leaves <span class="arithmatex">\(M = WT\)</span>, <span class="arithmatex">\(WKS\)</span>, etc.)</p>
+<h3 id="52-connection-to-4">5.2 Connection to §4<a class="headerlink" href="#52-connection-to-4" title="Anchor link to this section">&para;</a></h3>
+<p>Each RS condition in §4 is a direct application of the small-gain theorem with <span class="arithmatex">\(M\)</span> equal to the relevant closed-loop transfer function (<span class="arithmatex">\(WT\)</span>, <span class="arithmatex">\(WKS\)</span>, <span class="arithmatex">\(WT_I\)</span>). The theorem states that <strong>if the loop gain <span class="arithmatex">\(\norm{M}_\infty &lt; 1\)</span>, no admissible perturbation can destabilise the loop</strong> — regardless of the phase of <span class="arithmatex">\(\Delta\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Conservatism</p>
+<p>The small-gain theorem is <strong>sufficient but not necessary</strong> when <span class="arithmatex">\(\Delta\)</span> has known structure (e.g. block-diagonal). The exact condition for structured <span class="arithmatex">\(\Delta\)</span> requires the <strong>structured singular value</strong> <span class="arithmatex">\(\mu\)</span> (see the chapter on <span class="arithmatex">\(\mu\)</span>-synthesis).</p>
+</div>
+<hr />
+<h2 id="6-robust-performance">6. Robust Performance<a class="headerlink" href="#6-robust-performance" title="Anchor link to this section">&para;</a></h2>
+<h3 id="61-nominal-performance">6.1 Nominal performance<a class="headerlink" href="#61-nominal-performance" title="Anchor link to this section">&para;</a></h3>
+<p>With performance weight <span class="arithmatex">\(W_p(s)\)</span> on the sensitivity, nominal performance is</p>
+<div class="arithmatex">\[\norm{W_p S}_\infty &lt; 1.\]</div>
+<p>This requires <span class="arithmatex">\(|S(j\omega)| &lt; 1/|W_p(j\omega)|\)</span> at every frequency — <span class="arithmatex">\(W_p\)</span> encodes the desired sensitivity shape.</p>
+<h3 id="62-robust-performance-under-output-multiplicative-uncertainty">6.2 Robust performance under output-multiplicative uncertainty<a class="headerlink" href="#62-robust-performance-under-output-multiplicative-uncertainty" title="Anchor link to this section">&para;</a></h3>
+<p><strong>Robust performance (RP)</strong> means: nominal stability + nominal performance hold for <strong>every</strong> <span class="arithmatex">\(\Delta\)</span> with <span class="arithmatex">\(\norm{\Delta}_\infty \le 1\)</span>.</p>
+<p>For output-multiplicative uncertainty combined with sensitivity performance, the SISO RP condition is</p>
+<div class="arithmatex">\[\boxed{\big\|\,|W_p(j\omega)\,S(j\omega)| + |W(j\omega)\,T(j\omega)|\,\big\|_\infty &lt; 1.}\]</div>
+<p>The two terms compete: making <span class="arithmatex">\(|S|\)</span> small (good performance) requires <span class="arithmatex">\(|T|\)</span> large near the bandwidth, which conflicts with <span class="arithmatex">\(|W||T| &lt; 1\)</span> (robust stability). RP simultaneously imposes both.</p>
+<h3 id="63-conservative-h_infty-bound">6.3 Conservative <span class="arithmatex">\(H_\infty\)</span> bound<a class="headerlink" href="#63-conservative-h_infty-bound" title="Anchor link to this section">&para;</a></h3>
+<p>The pointwise sum <span class="arithmatex">\(|W_pS| + |WT|\)</span> is harder to optimise directly. A conservative but tractable upper bound uses the stacked <span class="arithmatex">\(H_\infty\)</span> norm</p>
+<div class="arithmatex">\[\left\|\begin{pmatrix} W_p S \\ W T \end{pmatrix}\right\|_\infty &lt; 1,\]</div>
+<p>which overestimates the left-hand side because <span class="arithmatex">\(\norm{\cdot}_\infty\)</span> for the stacked system equals <span class="arithmatex">\(\sup_\omega \sqrt{|W_pS|^2 + |WT|^2}\)</span>, and <span class="arithmatex">\(\sqrt{a^2+b^2} \le a + b\)</span> is not always true — but the stacked norm provides a single <span class="arithmatex">\(H_\infty\)</span> objective amenable to standard synthesis.</p>
+<div class="admonition info">
+<p class="admonition-title">MIMO RP and μ</p>
+<p>For MIMO systems the exact RP test requires the <strong>structured singular value</strong> <span class="arithmatex">\(\mu\)</span> with a <span class="arithmatex">\(2\times 2\)</span> block-diagonal structure (one performance block <span class="arithmatex">\(\Delta_p\)</span>, one uncertainty block <span class="arithmatex">\(\Delta\)</span>):
+$<span class="arithmatex">\(\text{RP} \iff \sup_\omega \mu_\Delta\!\left(M(j\omega)\right) &lt; 1.\)</span>$
+This will be the subject of the chapter on <span class="arithmatex">\(\mu\)</span>-analysis and <span class="arithmatex">\(\mu\)</span>-synthesis.</p>
+</div>
+<hr />
+<h2 id="summary-table">Summary Table<a class="headerlink" href="#summary-table" title="Anchor link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Uncertainty type</th>
+<th>Perturbed plant</th>
+<th>RS condition</th>
+<th>Closed-loop TF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Additive</td>
+<td><span class="arithmatex">\(G + W\Delta\)</span></td>
+<td><span class="arithmatex">\(\norm{WKS}_\infty &lt; 1\)</span></td>
+<td><span class="arithmatex">\(KS\)</span></td>
+</tr>
+<tr>
+<td>Input multiplicative</td>
+<td><span class="arithmatex">\(G(I+W\Delta)\)</span></td>
+<td><span class="arithmatex">\(\norm{WT_I}_\infty &lt; 1\)</span></td>
+<td><span class="arithmatex">\(T_I = KG(I+KG)^{-1}\)</span></td>
+</tr>
+<tr>
+<td>Output multiplicative</td>
+<td><span class="arithmatex">\((I+W\Delta)G\)</span></td>
+<td><span class="arithmatex">\(\norm{WT}_\infty &lt; 1\)</span></td>
+<td><span class="arithmatex">\(T = GK(I+GK)^{-1}\)</span></td>
+</tr>
+<tr>
+<td>General <span class="arithmatex">\(M\)</span>–<span class="arithmatex">\(\Delta\)</span></td>
+<td>LFT</td>
+<td><span class="arithmatex">\(\norm{M}_\infty &lt; 1\)</span> (small-gain)</td>
+<td><span class="arithmatex">\(M\)</span> (from pull-out)</td>
+</tr>
+<tr>
+<td>Robust performance (SISO)</td>
+<td>Output mult.</td>
+<td>$\big|</td>
+<td>W_pS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="worked-example-multiplicative-uncertainty-and-the-robust-stability-test">Worked example: Multiplicative uncertainty and the robust-stability test<a class="headerlink" href="#worked-example-multiplicative-uncertainty-and-the-robust-stability-test" title="Anchor link to this section">&para;</a></h2>
+<p>The cell below constructs a nominal plant, a lead controller, and an output-multiplicative weight, then evaluates <span class="arithmatex">\(\norm{WT}_\infty\)</span> numerically.</p>
+<div class="language-python pyrun highlight"><span class="filename">Multiplicative uncertainty and the robust-stability test ‖WT‖∞ &lt; 1</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">600</span><span class="p">);</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">w</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Nominal plant and a stabilizing controller (loop evaluated in frequency)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">G</span>  <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>          <span class="c1"># lightly damped 2nd-order</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">Kc</span> <span class="o">=</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mf">0.6</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mf">6.0</span><span class="p">)</span>           <span class="c1"># lead controller</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">L</span>  <span class="o">=</span> <span class="n">Kc</span> <span class="o">*</span> <span class="n">G</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">S</span>  <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">L</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">T</span>  <span class="o">=</span> <span class="n">L</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">L</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># Multiplicative uncertainty weight W:  perturbed set  Gp = G (1 + W Delta), |Delta|&lt;=1</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">W</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="mf">20.0</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">RS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">W</span> <span class="o">*</span> <span class="n">T</span><span class="p">)</span>                          <span class="c1"># robust-stability test ||W T||inf &lt; 1</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;robust-stability peak  ||W T||inf =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">RS</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>      <span class="s2">&quot;-&gt;&quot;</span><span class="p">,</span> <span class="s2">&quot;ROBUSTLY STABLE&quot;</span> <span class="k">if</span> <span class="n">RS</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">&quot;NOT robustly stable&quot;</span><span class="p">)</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">a2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">a1</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">W</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;|W| (rel. uncertainty)&#39;</span><span class="p">)</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">a1</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;|T| (compl. sensitivity)&#39;</span><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">a1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;rad/s&#39;</span><span class="p">);</span> <span class="n">a1</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">a1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Weight and T&#39;</span><span class="p">)</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="n">a2</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">RS</span><span class="p">);</span> <span class="n">a2</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="n">a2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;rad/s&#39;</span><span class="p">);</span> <span class="n">a2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;$|W(j\omega)T(j\omega)|$  (RS iff $&lt;1$)&#39;</span><span class="p">)</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Things to try</p>
+<ul>
+<li>Raise the gain of <span class="arithmatex">\(W\)</span> (e.g. change <code>0.5</code> to <code>1.5</code>) until the RS test fails — the peak of <span class="arithmatex">\(|WT|\)</span> will exceed 1.</li>
+<li>Increase the controller gain <code>3.0</code> and observe how <span class="arithmatex">\(T\)</span> grows near the bandwidth, pulling <span class="arithmatex">\(\norm{WT}_\infty\)</span> upward.</li>
+<li>Change the weight to have a lower crossover frequency to see how early uncertainty growth constrains achievable bandwidth.</li>
+</ul>
+</div>
+<hr />
+<h2 id="appendix-svd-vs-eigendecomposition">Appendix: SVD vs eigendecomposition<a class="headerlink" href="#appendix-svd-vs-eigendecomposition" title="Anchor link to this section">&para;</a></h2>
+<div class="language-python pyrun collapsed highlight"><span class="filename">SVD vs eigendecomposition, and MIMO directionality</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># --- SVD vs eigendecomposition on a NON-normal matrix -----------------</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]])</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">U</span><span class="p">,</span> <span class="n">sv</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">eigvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvals</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;singular values :&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">sv</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>          <span class="c1"># gains: 4.0, 1.0</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;eigenvalues     :&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">eigvals</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>      <span class="c1"># 2.0, 2.0  (differ from sv!)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;condition number:&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">sv</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># --- Directionality of a 2x2 MIMO transfer matrix at one frequency ----</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">s</span> <span class="o">=</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="mf">1.0</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">Gmimo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">5.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)],</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>                  <span class="p">[</span><span class="mf">0.2</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)]])</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">U</span><span class="p">,</span> <span class="n">sv</span><span class="p">,</span> <span class="n">Vh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">Gmimo</span><span class="p">)</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">MIMO gains at w=1:  max sigma =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sv</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">&quot; min sigma =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sv</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;high-gain input direction :&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">Vh</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;low-gain  input direction :&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">Vh</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../lqg-ltr/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Stochastic LQR, LQG &amp; LTR">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Stochastic LQR, LQG & LTR
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../hinfinity-design/" class="md-footer__link md-footer__link--next" aria-label="Next: H∞ Control Design">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                H∞ Control Design
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="" target="_blank" rel="noopener" title="Optimal Control" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+      
+        <script src="../../javascripts/pyodide-run.js"></script>
+      
+    
+  </body>
+</html>
