@@ -1,0 +1,194 @@
+/* ---- Runnable Python ("pyplot") blocks ------------------------------- */
+
+.pyodide-block {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  margin: 1.2em 0;
+  overflow: hidden;
+  background: var(--md-code-bg-color);
+}
+
+/* Collapsible header (click to fold/unfold the editor). */
+.pyodide-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  padding: 0.5rem 0.8rem;
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  font-family: inherit;
+}
+.pyodide-header:hover {
+  background: var(--md-default-fg-color--lighter);
+}
+.pyodide-chevron {
+  font-size: 0.7rem;
+  width: 0.8em;
+  transition: transform 0.15s ease;
+}
+.pyodide-title {
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+.pyodide-hint {
+  margin-left: auto;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+/* Collapse animation / hiding of the editor only (output stays visible). */
+.pyodide-collapsible {
+  overflow: hidden;
+}
+.pyodide-block.is-collapsed .pyodide-collapsible {
+  display: none;
+}
+
+.pyodide-editor {
+  padding: 0;
+}
+
+/* Fallback textarea (used only if CodeMirror fails to load). */
+.pyodide-code {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  padding: 0.8rem;
+  font-family: var(--md-code-font-family, "JetBrains Mono", monospace);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--md-code-fg-color);
+  background: var(--md-code-bg-color);
+  tab-size: 4;
+  min-height: 3rem;
+}
+
+/* CodeMirror editor sizing to match Material's code blocks. */
+.pyodide-block .CodeMirror {
+  height: auto;
+  font-family: var(--md-code-font-family, "JetBrains Mono", monospace);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  border: 0;
+}
+.pyodide-block .CodeMirror-scroll {
+  max-height: 460px;
+}
+/* Light theme: blend the gutter/background with Material's code colors. */
+.pyodide-block .cm-s-default.CodeMirror,
+.pyodide-block .cm-s-default .CodeMirror-gutters {
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  border: 0;
+}
+
+.pyodide-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-fg-color--lightest);
+}
+.pyodide-block.is-collapsed .pyodide-toolbar {
+  border-top: 0;
+}
+
+.pyodide-toolbar .md-button {
+  padding: 0.15rem 0.7rem;
+  font-size: 0.7rem;
+  margin: 0;
+}
+
+.pyodide-run[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.pyodide-status {
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+}
+.pyodide-status--loading { color: var(--md-primary-fg-color); }
+.pyodide-status--ok { color: #2e7d32; }
+.pyodide-status--error { color: var(--md-typeset-del-color, #c62828); }
+
+.pyodide-output {
+  padding: 0;
+}
+.pyodide-output:empty {
+  display: none;
+}
+.pyodide-output:not(:empty) {
+  padding: 0.8rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+}
+
+.pyodide-figure {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.4rem auto;
+}
+
+.pyodide-stdout {
+  font-size: 0.72rem;
+  white-space: pre-wrap;
+  margin: 0 0 0.6rem 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--md-code-bg-color);
+  border-radius: 0.3rem;
+}
+
+.pyodide-error {
+  font-size: 0.72rem;
+  white-space: pre-wrap;
+  margin: 0.4rem 0 0 0;
+  padding: 0.5rem 0.7rem;
+  color: var(--md-typeset-del-color, #c62828);
+  background: rgba(198, 40, 40, 0.08);
+  border-left: 3px solid var(--md-typeset-del-color, #c62828);
+  border-radius: 0.2rem;
+}
+
+.pyodide-note {
+  font-size: 0.74rem;
+  color: var(--md-default-fg-color--light);
+  font-style: italic;
+}
+
+/* ---- General typographic polish -------------------------------------- */
+
+/* Give displayed equations a little breathing room and allow horizontal
+   scrolling on small screens instead of overflowing. */
+.md-typeset mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+
+/* Subtle card look for the "learning goals" callouts. */
+.md-typeset .admonition.goal,
+.md-typeset details.goal {
+  border-color: var(--md-primary-fg-color);
+}
+.md-typeset .goal > .admonition-title,
+.md-typeset .goal > summary {
+  background-color: rgba(63, 81, 181, 0.1);
+}
+.md-typeset .goal > .admonition-title::before,
+.md-typeset .goal > summary::before {
+  background-color: var(--md-primary-fg-color);
+  -webkit-mask-image: var(--md-admonition-icon--note);
+          mask-image: var(--md-admonition-icon--note);
+}

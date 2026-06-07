@@ -1,0 +1,121 @@
+site_name: Optimal Control — Exam Study
+site_description: Study notes and learning goals for the Optimal Control (ORR) exam.
+site_author: jsembasta
+site_url: https://basta.github.io/ORR-study/
+docs_dir: docs
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tooltips
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  social:
+    - icon: fontawesome/solid/graduation-cap
+      link: ""
+      name: Optimal Control
+
+extra_css:
+  - https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css
+  - https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js
+  - https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js
+  - https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js
+  - javascripts/pyodide-run.js
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      permalink_title: Anchor link to this section
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.keys
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.smartsymbols
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Chapters:
+      - chapters/index.md
+      - LQ Optimal Control: chapters/lq-optimal-control.md
+      - Dynamic Programming & Bellman: chapters/dynamic-programming.md
+      - Calculus of Variations & LQR: chapters/calculus-of-variations-lqr.md
+      - Pontryagin & Time-Optimal Control: chapters/pontryagin-time-optimal.md
+      - Numerical Methods: chapters/numerical-methods.md
+      - Stochastic LQR, LQG & LTR: chapters/lqg-ltr.md
+      - Modeling Uncertainty & Robust Stability: chapters/robust-uncertainty.md
+      - H∞ Control Design: chapters/hinfinity-design.md
+      - μ-Synthesis & H∞ Loop-Shaping: chapters/mu-synthesis.md
+      - Performance Limitations: chapters/performance-limitations.md
+      - Model Order Reduction: chapters/model-reduction.md
+  - How to add a page: authoring.md
